@@ -30,6 +30,8 @@ const localKeys = existsSync(join(ROOT, ".env"))
       .filter((k): k is string => !!k)
   : [];
 
+// Generated or third-party files full of hashes and constants; they still get checks 1, 3 and 4.
+const GENERATED = new Set(["package-lock.json", "site/app.js"]);
 const keyWords = /(private|secret|mnemonic|seed|\bkey\b|_key|key_|apikey)/i;
 const hex32 = /(?:0x|\b)[0-9a-fA-F]{64}\b/;
 
@@ -49,7 +51,7 @@ for (const file of files) {
   text.split("\n").forEach((line, i) => {
     const n = i + 1;
     if (base === ".env.example" && /^\s*PRIVATE_KEY_\w+\s*=\s*\S/.test(line)) flag(file, n, "PRIVATE_KEY lines in .env.example must stay empty");
-    if (file !== "package-lock.json" && keyWords.test(line) && hex32.test(line)) flag(file, n, "a 32-byte hex value next to the word key/secret/seed");
+    if (!GENERATED.has(file) && keyWords.test(line) && hex32.test(line)) flag(file, n, "a 32-byte hex value next to the word key/secret/seed");
     let run = 0;
     for (const w of line.toLowerCase().split(/[^a-z]+/).filter(Boolean)) {
       run = words.has(w) ? run + 1 : 0;

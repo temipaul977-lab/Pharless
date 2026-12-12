@@ -4,14 +4,15 @@
   "description": "Pharless: gasless Pharos transactions for AI agents (MCP)",
   "scripts": {
     "test": "vitest run",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p site",
     "mcp": "tsx src/server.ts",
     "cli": "tsx src/cli.ts",
     "verify": "tsx scripts/verify.ts",
     "reproduce": "tsx scripts/reproduce.ts",
     "demo": "tsx src/demo.ts",
     "edges": "tsx scripts/edges.ts",
-    "scan": "tsx scripts/scan.ts"
+    "scan": "tsx scripts/scan.ts",
+    "site": "tsx scripts/build-site.ts"
   },
   "license": "MIT",
   "dependencies": {
@@ -23,6 +24,7 @@
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
+    "esbuild": "^0.28.2",
     "typescript": "^7.0.2",
     "vitest": "^5.1.2"
   },

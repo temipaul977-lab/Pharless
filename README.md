@@ -135,6 +135,7 @@ src/cli.ts       command line
 src/simulator.ts in-memory Atlantic for offline tests and the demo
 src/demo.ts      npm run demo
 bin/             npx entry point (mcp, demo, config, CLI)
+site/            the proof website: npm run site builds it, then serve site/ with any static server
 skills/          agent skill file
 scripts/         verify.ts (boundary cases), reproduce.ts (keyless re-check), edges.ts, scan.ts
 evidence/        recorded runs

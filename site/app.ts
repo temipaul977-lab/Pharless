@@ -1,0 +1,230 @@
+/**
+ * The website's behaviour. It reuses the project's own code, bundled by `npm run site`:
+ *  - Try it: the real GaslessAgent against the in-memory Atlantic (src/simulator.ts).
+ *  - Who paid?: the real explainTx against the live Atlantic RPC.
+ *  - Proof: rows from site/proof.json, written from the newest evidence/verify-*.json.
+ */
+import { createPublicClient, http, type Hex } from "viem";
+import { privateKeyToAccount } from "viem/accounts";
+import { GaslessAgent, referenceRun } from "../src/agent.js";
+import { ATLANTIC, atlantic } from "../src/config.js";
+import { explainTx, formatPhrs, type Attribution } from "../src/explain.js";
+import { FakeAtlantic } from "../src/simulator.js";
+
+const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
+const esc = (s: unknown) =>
+  String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const pause = (ms: number) => new Promise((r) => setTimeout(r, reduced ? 0 : ms));
+const short = (h: string) => `${h.slice(0, 10)}…${h.slice(-6)}`;
+
+/* ---------- Try it ---------- */
+
+const PHRS = 10n ** 18n;
+// Throwaway demo keys: they only ever sign for the in-memory chain in this tab.
+const KEYS = { A: ("0x" + "a1".repeat(32)) as Hex, B: ("0x" + "b2".repeat(32)) as Hex, C: ("0x" + "c3".repeat(32)) as Hex };
+const addr = (l: keyof typeof KEYS) => privateKeyToAccount(KEYS[l]).address;
+const CAP = 200_000n * 10n ** 9n; // room for five actions, so the limit is reached quickly
+
+let chain: FakeAtlantic;
+let agent: GaslessAgent;
+let nextN = 1;
+let startBalanceA = 0n;
+let busy = false;
+
+function freshWorld() {
+  chain = new FakeAtlantic();
+  for (const l of ["A", "B", "C"] as const) chain.fund(addr(l), PHRS / 10n);
+  chain.grant(addr("A"), PHRS / 100n);
+  chain.grant(addr("B"), PHRS / 100n);
+  agent = new GaslessAgent({
+    client: chain.client(),
+    keys: KEYS,
+    evidenceDir: null,
+    policy: { sessionCapWei: CAP, allowedTargets: [ATLANTIC.contracts.referenceApp], allowSelfPay: false, sponsor: ATLANTIC.contracts.challengeSponsor },
+  });
+  nextN = 1;
+  startBalanceA = chain.balance(addr("A"));
+}
+
+const chat = $("chat");
+function say(kind: "user" | "bot" | "stop" | "warn", text: string, tool?: string) {
+  const d = document.createElement("div");
+  d.className = `msg ${kind === "user" ? "user" : "bot"}${kind === "stop" ? " stop" : ""}${kind === "warn" ? " warn" : ""}`;
+  d.innerHTML = (tool ? `<span class="tool">${esc(tool)}</span>` : "") + esc(text);
+  chat.append(d);
+  chat.scrollTop = chat.scrollHeight;
+}
+
+function meters() {
+  const used = agent.sessionReservedWei;
+  const pct = Number((used * 1000n) / CAP) / 10;
+  $("meterTxt").textContent = `${formatPhrs(used)} of ${formatPhrs(CAP)}`;
+  ($("meterBar").firstElementChild as HTMLElement).style.width = `${Math.min(100, pct)}%`;
+  $("balTxt").textContent = formatPhrs(chain.balance(addr("A")) - startBalanceA).replace(/^-/, "−");
+  $("budTxt").textContent = `${formatPhrs(chain.budget(addr("A")))} · B ${formatPhrs(chain.budget(addr("B")))}`;
+}
+
+async function sendRun(label: "A" | "C", n: number) {
+  const r = await agent.send(label, referenceRun(n));
+  if (r.sent) say("bot", `Sent run(${n}). ${r.attribution!.summary}`, "gasless_send");
+  else say("stop", r.message, "gasless_send");
+  meters();
+  return r.sent;
+}
+
+const actions: Record<string, { ask: string; run: () => Promise<void> }> = {
+  one: { ask: "Run one gasless action for account A.", run: async () => void (await sendRun("A", nextN++)) },
+  zero: { ask: "Run run(0) for account A.", run: async () => void (await sendRun("A", 0)) },
+  c: { ask: "Now do it as account C.", run: async () => void (await sendRun("C", 1)) },
+  force: {
+    ask: "What if C skipped your checks?",
+    run: async () => {
+      const { attribution: a } = await agent.unsafeSendForBoundaryTest("C", referenceRun(1));
+      say("warn", `Boundary test with the rules bypassed: ${a.summary} A's and B's budgets did not move.`, "boundary test");
+      meters();
+    },
+  },
+  limit: {
+    ask: "Keep going until you hit my limit.",
+    run: async () => {
+      for (let i = 0; i < 20; i++) {
+        if (!(await sendRun("A", nextN++))) break;
+        await pause(350);
+      }
+    },
+  },
+  plan: {
+    ask: "How many actions can I still afford?",
+    run: async () => say("bot", (await agent.plan("A")).summary, "gasless_plan"),
+  },
+};
+
+async function act(key: string) {
+  if (busy) return;
+  busy = true;
+  document.querySelectorAll<HTMLButtonElement>("#chips button").forEach((b) => (b.disabled = true));
+  try {
+    say("user", actions[key].ask);
+    await pause(400);
+    await actions[key].run();
+  } catch (e) {
+    say("stop", `Something went wrong: ${e instanceof Error ? e.message : e}`);
+  } finally {
+    busy = false;
+    document.querySelectorAll<HTMLButtonElement>("#chips button").forEach((b) => (b.disabled = false));
+  }
+}
+
+async function resetDemo() {
+  freshWorld();
+  chat.replaceChildren();
+  say("user", "Check my Pharos account A.");
+  say("bot", (await agent.status("A")).summary + ` Sponsor budget left: 0.01 PHRS. Session limit you set: ${formatPhrs(CAP)}.`, "gasless_status");
+  meters();
+}
+
+$("chips").addEventListener("click", (e) => {
+  const b = (e.target as HTMLElement).closest("button");
+  if (!b) return;
+  if (b.dataset.act === "reset") void resetDemo();
+  else if (b.dataset.act) void act(b.dataset.act);
+});
+
+/* ---------- Who paid? ---------- */
+
+const live = createPublicClient({ chain: atlantic, transport: http(ATLANTIC.publicRpc, { retryCount: 2, timeout: 20_000 }) });
+const OUTCOME: Record<Attribution["outcome"], [string, string]> = {
+  SPONSORED: ["Sponsored", "ok"],
+  SPONSORED_TARGET_REVERTED: ["Sponsored, call failed", "rev"],
+  DECLINED_SENDER_PAID: ["Declined, sender paid", "bad"],
+  SELF_PAID: ["Ordinary transaction", "plain"],
+  SELF_PAID_REVERTED: ["Ordinary transaction, failed", "bad"],
+};
+
+function showAttribution(a: Attribution) {
+  const [label, cls] = OUTCOME[a.outcome];
+  const rows: [string, string][] = [
+    ["Paid by", a.paidBy === "sponsor" ? `Sponsor (${short(a.payer ?? "")})` : "Sender"],
+    ["Fee", formatPhrs(a.feeWei)],
+    ["Sender's balance change", formatPhrs(a.senderBalanceDeltaWei)],
+    ["Call", a.status === "success" ? "Succeeded" : "Failed"],
+    ["Quota reserved", a.quotaReservedWei === null ? "None (no QuotaReserved log)" : formatPhrs(a.quotaReservedWei)],
+    ["Sponsor budget", a.budgetBeforeWei === null ? "Not exposed by this payer" : `${formatPhrs(a.budgetBeforeWei)} → ${formatPhrs(a.budgetAfterWei!)}`],
+    ["Gas used / limit", `${a.gasUsed} / ${a.gasLimit}`],
+    ["Block", String(a.block)],
+  ];
+  $("verdict").innerHTML =
+    `<div class="tag ${cls}">${esc(label)}</div><p>${esc(a.summary)}</p>` +
+    `<dl>${rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>` +
+    `<a class="small" href="${esc(a.explorer)}" target="_blank" rel="noopener">See it on the explorer</a>`;
+}
+
+async function explain(hash: string) {
+  const v = $("verdict");
+  if (!/^0x[0-9a-fA-F]{64}$/.test(hash)) {
+    v.innerHTML = `<div class="tag bad">Not a transaction hash</div><p>A hash is 0x followed by 64 letters and numbers.</p>`;
+    return;
+  }
+  v.innerHTML = `<p class="small">Reading Atlantic…</p>`;
+  try {
+    showAttribution(await explainTx(live, hash as Hex));
+  } catch (e) {
+    const m = e instanceof Error ? e.message : String(e);
+    v.innerHTML = `<div class="tag bad">Could not explain it</div><p>${esc(/not found/.test(m) ? "That transaction is not on Atlantic." : m.split("\n")[0])}</p>`;
+  }
+}
+
+$("askForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  void explain($<HTMLInputElement>("txHash").value.trim());
+});
+$("examples").addEventListener("click", (e) => {
+  const b = (e.target as HTMLElement).closest<HTMLButtonElement>("button[data-hash]");
+  if (!b) return;
+  $<HTMLInputElement>("txHash").value = b.dataset.hash!;
+  void explain(b.dataset.hash!);
+});
+
+/* ---------- Proof ---------- */
+
+type Step = { id: string; title: string; expect: string; guard: string; hash?: string; attribution?: Attribution; pass?: boolean; note?: string };
+const NICE: Record<string, string> = {
+  SPONSORED: "Sponsored",
+  SPONSORED_TARGET_REVERTED: "Sponsored, call failed",
+  DECLINED_SENDER_PAID: "Declined, sender paid",
+  SELF_PAID: "Self-paid",
+  SELF_PAID_REVERTED: "Self-paid, failed",
+};
+
+async function loadProof() {
+  let p: { status: string; file?: string; report?: { steps: Step[]; allPassed: boolean } };
+  try {
+    p = await (await fetch("proof.json", { cache: "no-store" })).json();
+  } catch {
+    return;
+  }
+  if (p.status !== "live" || !p.report) return;
+  const r = p.report;
+  $("proofRows").innerHTML = r.steps
+    .map((s) => {
+      const got = s.attribution ? NICE[s.attribution.outcome] ?? s.attribution.outcome : s.note ?? "Not sent";
+      const link = s.hash ? ` <a href="${esc(ATLANTIC.explorer)}/tx/${esc(s.hash)}" target="_blank" rel="noopener">${esc(short(s.hash))}</a>` : "";
+      return `<tr><td>${esc(s.id)}</td><td>${esc(s.title)}<br><span class="small">Rules said: ${esc(s.guard)}</span></td><td>${esc(NICE[s.expect] ?? s.expect)}</td><td class="${s.pass ? "ok" : "bad"}">${s.pass ? "Pass" : "Fail"}: ${esc(got)}${link}</td></tr>`;
+    })
+    .join("");
+  $("proofNote").textContent = `${r.allPassed ? "All cases passed." : "Some cases did not pass."} From ${p.file}, which anyone can re-check with npm run reproduce.`;
+}
+
+/* ---------- Table labels for phones ---------- */
+
+function labelCells() {
+  for (const t of document.querySelectorAll<HTMLTableElement>("table.stack")) {
+    const heads = [...t.rows[0].cells].map((c) => c.textContent ?? "");
+    for (const row of [...t.rows].slice(1)) [...row.cells].forEach((c, i) => (c.dataset.l = heads[i] ?? ""));
+  }
+}
+
+await resetDemo();
+await loadProof();
+labelCells();

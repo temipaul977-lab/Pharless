@@ -95,23 +95,22 @@
     <p>This runs the real Pharless agent in your browser against a simulated Atlantic chain that follows the sponsor's published rules. No wallet, no keys.</p>
   </div>
   <div class="console">
-    <div class="chat" id="chat">
-      <div class="msg user">Check my Pharos account A, then run 3 gasless actions.</div>
-      <div class="msg bot"><span class="tool">gasless_status</span> Account A is ready to run gasless. Sponsor budget left: 0.01 PHRS.</div>
-      <div class="msg bot"><span class="tool">gasless_send</span> Sent. The sponsor paid the 0.000034266 PHRS fee. You paid nothing for gas.</div>
-      <div class="msg bot stop"><span class="tool">gasless_send</span> Not sent: SESSION_CAP_REACHED. This would go over the limit you set for this session.</div>
-    </div>
+    <div class="chat" id="chat" aria-live="polite"><div class="msg bot">Loading the demo…</div></div>
     <div class="side">
       <h3>Try a request</h3>
       <div class="chips" id="chips">
-        <button type="button">Run one action</button>
-        <button type="button">Try run(0), which fails</button>
-        <button type="button">Send as account C</button>
-        <button type="button">Keep going until the limit</button>
+        <button type="button" data-act="one">Run one action</button>
+        <button type="button" data-act="zero">Try run(0), which would fail</button>
+        <button type="button" data-act="c">Send as account C, who has no budget</button>
+        <button type="button" data-act="force">What if C skipped the checks?</button>
+        <button type="button" data-act="limit">Keep going until the limit</button>
+        <button type="button" data-act="plan">How many actions are left?</button>
+        <button type="button" data-act="reset" class="reset">Start over</button>
       </div>
-      <div class="meter"><div class="meter-top"><span>Session limit used</span><b id="meterTxt">0.000077 of 0.00011 PHRS</b></div><div class="bar"><i style="width:70%"></i></div></div>
-      <div class="meter"><div class="meter-top"><span>A's own balance change</span><b>0 PHRS</b></div></div>
-      <p class="small">Preview of the design. The buttons come alive in the next step.</p>
+      <div class="meter"><div class="meter-top"><span>Session limit used</span><b id="meterTxt">0 PHRS</b></div><div class="bar" id="meterBar"><i style="width:0%"></i></div></div>
+      <div class="meter"><div class="meter-top"><span>A's own balance change</span><b id="balTxt">0 PHRS</b></div></div>
+      <div class="meter"><div class="meter-top"><span>Sponsor budget left, A · B</span><b id="budTxt">0.01 PHRS</b></div></div>
+      <p class="small">Simulated chain, real Pharless code. Rules, gas figures and outcomes match what we measured on Atlantic.</p>
     </div>
   </div>
 </section>
@@ -148,6 +147,7 @@
       <tr><td>B control</td><td>B through the full Pharless loop</td><td>Sponsored, B untouched by the rest</td><td class="wait">Waiting for live run</td></tr>
     </tbody>
   </table></div>
+  <p class="small proof-note" id="proofNote">The live run is next, as soon as Pharos grants our accounts their sponsor budgets. Until then, the explainer below works on any Atlantic transaction.</p>
 </section>
 
 <section id="explain" class="band explain">
@@ -159,11 +159,11 @@
     <label for="txHash" class="small">Transaction hash</label>
     <div class="row"><input id="txHash" type="text" inputmode="text" autocomplete="off" spellcheck="false" value="0x3e3c74016c1b27f8f444fdf3b98b69f4ce605717f7c532dff300ae3a4d862a12"><button class="btn primary" type="submit">Explain</button></div>
   </form>
-  <div class="verdict">
-    <div class="tag rev">Sponsored, call failed</div>
-    <p>The sponsor approved and paid the fee, but the app call failed. That quota is spent anyway.</p>
-    <dl><div><dt>Paid by</dt><dd>Sponsor</dd></div><div><dt>Sender's balance change</dt><dd>0 PHRS</dd></div><div><dt>Quota reserved</dt><dd>from the QuotaReserved log</dd></div></dl>
+  <div class="examples" id="examples"><span class="small">Or try:</span>
+    <button type="button" data-hash="0xbae307e3a52058838623214b04d1368e8b83ecc9220a1a611cd1c36d1103944a">A sponsored action</button>
+    <button type="button" data-hash="0x3e3c74016c1b27f8f444fdf3b98b69f4ce605717f7c532dff300ae3a4d862a12">Sponsored, but the call failed</button>
   </div>
+  <div class="verdict" id="verdict" aria-live="polite"><p class="small">Press Explain to read the live chain.</p></div>
 </section>
 
 <section id="install" class="band install">
@@ -184,6 +184,7 @@
   <span>Pharless. MIT licensed. Testnet only: never use a wallet with real funds.</span>
   <a href="https://github.com/temipaul977-lab/gaslessmcp">Source on GitHub</a>
 </footer>
+<script type="module" src="app.js"></script>
 
 </body>
 </html>

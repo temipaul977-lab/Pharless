@@ -22,6 +22,8 @@ jobs:
       - name: Secret scan (no keys or recovery phrases in the repo)
         run: npm run scan
       - run: npm run typecheck
+      - name: Website builds
+        run: npm run site
       - name: Tests (offline, no keys needed)
         run: npm test
       - name: Reproduce public evidence from chain data (keyless)
