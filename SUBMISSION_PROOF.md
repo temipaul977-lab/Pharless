@@ -61,6 +61,26 @@ B sent `run(1)` through the full Pharless loop (all seven rules, thrifty sizing)
 - Gas limit 38525 for 34266 used, so the reservation was 0.000038525 PHRS: 1.12× the fee. The same call sized at estimate + 20% with `eth_gasPrice` (10 gwei) reserves about 0.00035 PHRS, about 9× more.
 - B's budget: 0.01 PHRS → 0.009961475 PHRS. Nothing else touched B's budget.
 
+## Live agent session and bonus C
+
+[`scripts/session.ts`](scripts/session.ts) started the real Pharless MCP server and drove it over MCP with the same tool calls an assistant makes (a scripted client, so the numbers repeat). Account B, from [`evidence/session-report-2026-12-12T17-52-12-362Z.json`](evidence/session-report-2026-12-12T17-52-12-362Z.json):
+
+| Step | Asked | Result | Transaction |
+| --- | --- | --- | --- |
+| S1 | `gasless_send(account=B, runInput=1)` | **SPONSORED** | [`0x1a1fc5e2…e4c381`](https://atlantic.pharosscan.xyz/tx/0x1a1fc5e2594c73d24ec4302e41ef54f0977b6800def663bee42c2b4dfee4c381) |
+| S2 | `gasless_send(account=B, runInput=2)` | **SPONSORED** | [`0x57688540…3ddd7d`](https://atlantic.pharosscan.xyz/tx/0x57688540b779621adc087e84aeff9df5b535aa53d27c9484537712247b3ddd7d) |
+| S3 | `gasless_send(account=B, runInput=3)` | **SPONSORED** | [`0xf9bad3d3…e05a5b`](https://atlantic.pharosscan.xyz/tx/0xf9bad3d3cb4b5f9688dd2609cefea513319c86b8c9846c4b8e13012239e05a5b) |
+| S4 | `gasless_send(account=B, runInput=4)` | **SPONSORED** | [`0xa8fa7c6b…eca5e7`](https://atlantic.pharosscan.xyz/tx/0xa8fa7c6b57b26bef815c5573b2bf658959ea55fe4a555f390bf5e20fc4eca5e7) |
+| S5 | `gasless_send(account=B, runInput=5)` | **SPONSORED** | [`0xd8a11993…b03b73`](https://atlantic.pharosscan.xyz/tx/0xd8a1199369d0efebd54e541111bb4fcf603f71c04877c0b6b0cde2118fb03b73) |
+| U1 | `gasless_send(account=B, runInput=0)` | refused before signing: WOULD_REVERT | – |
+| C1 | `gasless_send(account=B, runInput=6) in parallel` | **SPONSORED** | [`0xd347923e…72dcde`](https://atlantic.pharosscan.xyz/tx/0xd347923eab4a74f95c85487bc38428d05f3f25c3e9ae06441431643ea772dcde) |
+| C2 | `gasless_send(account=B, runInput=7) in parallel` | refused before signing: SESSION_CAP_REACHED | – |
+
+- **6 transactions, B's balance changed by 0 PHRS.** B's nonce moved by 6, once per transaction: the two refusals never reached the chain.
+- Budget 0.009961475 PHRS → 0.009730325 PHRS: used 0.00023115 PHRS, exactly the sum of the reservations.
+- **0.000038525 PHRS per action. The rest of B's budget buys 252 more actions with Pharless sizing, 28 with estimate + 20% at `eth_gasPrice`.**
+- **Bonus C, two requests for the last slot:** a second server was started with a session cap that left room for one action, and two sends were fired at the same moment: sent, refused (SESSION_CAP_REACHED). Pharless queues sends, so the second one sees the first one's spend. [`test/race.test.ts`](test/race.test.ts) covers the same race for the sponsor budget, and shows that two independent clients without the queue both pass their checks, after which the chain declines the loser and its sender pays.
+
 ## Findings
 
 1. **A declined `0x53` is still included, and the sender pays** (A1, A2, A3). The proposal describes declined transactions as invalid. On Atlantic v0.19 they cost the sender gas, so an agent must ask the sponsor before signing. Pharless calls the sponsor's read-only `checkPayment` with the exact fields it will sign.
@@ -68,12 +88,13 @@ B sent `run(1)` through the full Pharless loop (all seven rules, thrifty sizing)
 3. **Calling `willPay` directly spends your own quota while you pay the gas** (B3). So a granted sender's key, or a buggy tool holding it, can burn that sender's budget without any sponsored transaction. Pharless never calls `willPay` directly: it previews with the read-only `checkPayment`.
 4. **The reservation, not the fee, is what runs a budget down** (B2, B control). Sizing gas to the estimate plus measured `willPay` overhead at the base fee, instead of a padded limit at `eth_gasPrice`, makes the same budget last about 9× longer.
 5. **Exact edges agree with the sponsor's own check** ([`evidence/edges.json`](evidence/edges.json)): 9 of 9 cases at block 34497868, including gas cap vs cap + 1 and budget exact vs + 1 wei.
+6. **Parallel tool calls race for the same slot.** Assistants can fire tool calls in parallel. Before the queue was added, two sends read the same session total and nonce, so both passed the checks (the offline race tests failed 4 of 8 without it). Live result above: one sent, one refused.
 
 ## What makes this a reusable deliverable
 
 - `npx -y github:temipaul977-lab/gaslessmcp mcp`: an MCP server with five tools (`gasless_accounts`, `gasless_status`, `gasless_plan`, `gasless_send`, `gasless_explain`) that any assistant can use.
 - An agent skill file ([`skills/gaslessmcp/SKILL.md`](skills/gaslessmcp/SKILL.md)), a CLI twin of every tool, and a website with an in-browser demo and a live "Who paid?" explainer (`npm run site:open`).
-- Own `0x53` encoder (matches the proposal's test vector byte for byte), guard, fee attribution, agent loop and chain simulator. 37 offline tests, CI on Node 20, 22 and 24.
+- Own `0x53` encoder (matches the proposal's test vector byte for byte), guard, fee attribution, agent loop and chain simulator. 85 offline tests, CI on Node 20, 22 and 24. `npm run recheck` re-checks every recorded transaction against the accounting rules, keyless.
 
 ## No private keys
 

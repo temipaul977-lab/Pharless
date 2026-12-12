@@ -39,8 +39,9 @@ Or from a clone:
 ```bash
 npm ci
 npm run demo        # same story: sponsored send, refusals before signing, outsider declined, session limit
-npm test            # 36 offline tests: 0x53 vs the official vector, every rule, the agent loop, the MCP server
+npm test            # 85 offline tests: 0x53 vs the official vector, every rule, the agent loop, the race, the MCP server
 npm run reproduce   # re-derives who paid and how quota moved, from the public Atlantic chain
+npm run recheck     # every transaction in evidence/ (15) against the accounting rules, plus the accounts' state now
 npm run edges       # asks the live sponsor about exact edges: gas cap vs cap+1, budget exact vs +1 wei
 npm run cli -- explain 0x3e3c74016c1b27f8f444fdf3b98b69f4ce605717f7c532dff300ae3a4d862a12
 ```
@@ -54,10 +55,12 @@ The demo runs the real agent code against `src/simulator.ts`, an in-memory Atlan
 | Practical engineering value | An MCP server any agent can plug into ([tools](#the-tools-the-agent-gets)), seven rules enforced in code ([table](#gaslessmcp)), ~9× more actions per budget from thrifty sizing ([why](docs/FEE_ATTRIBUTION.md#thrifty-sizing)), and an [agent skill file](skills/gaslessmcp/SKILL.md) |
 | Boundary-verification script | [`scripts/verify.ts`](scripts/verify.ts): cases A1–A3 (identity and call isolation), B1–B3 (fee attribution and quota), B control. [Table below](#boundary-verification) |
 | Confirmed receipts for at least 2 boundary cases | **7 of 7 passed on Atlantic**: [SUBMISSION_PROOF.md](SUBMISSION_PROOF.md), from [`evidence/verify-2026-12-12T16-41-24-211Z.json`](evidence/verify-2026-12-12T16-41-24-211Z.json) |
+| Live agent session, measured | [`scripts/session.ts`](scripts/session.ts) drives the real MCP server over MCP: 5 actions from B all sponsored, B paid 0, `run(0)` refused before signing. **0.000038525 PHRS per action, so B's budget buys 252 more actions, against 28 with estimate + 20% at `eth_gasPrice`** ([report](evidence/session-report-2026-12-12T17-52-12-362Z.json)) |
+| Bonus C: two requests for the last slot | Live: with room for one action, two parallel sends gave **one sponsored tx ([`0xd347923e…72dcde`](https://atlantic.pharosscan.xyz/tx/0xd347923eab4a74f95c85487bc38428d05f3f25c3e9ae06441431643ea772dcde)) and one refusal before signing** (`SESSION_CAP_REACHED`). Offline, [`test/race.test.ts`](test/race.test.ts) shows the same for the sponsor budget, and that without the queue the loser is declined on-chain and its sender pays |
 | Successful Account B control transaction | [`0x63e4bafc…3e77d2`](https://atlantic.pharosscan.xyz/tx/0x63e4bafc24aa71bcd6f1bb16a46e32d52f8995962a867f8e796f14f18e3e77d2): sponsored through the full safety loop, B paid 0 |
 | Exact edges, not just happy paths | [`scripts/edges.ts`](scripts/edges.ts) and [`evidence/edges.json`](evidence/edges.json): nine sponsor checks at one pinned block |
 | Fee attribution that holds up | [`src/explain.ts`](src/explain.ts) and [docs/FEE_ATTRIBUTION.md](docs/FEE_ATTRIBUTION.md): `payer` field, receipt, `QuotaReserved` log, balance and budget at N−1 and N, never the shared vault |
-| Reproducibility | `npm run reproduce` (keyless), pinned lockfile, CI on Node 20/22/24 ([workflow](.github/workflows/ci.yml)) |
+| Reproducibility | `npm run reproduce` and `npm run recheck` (keyless), pinned lockfile, CI on Node 20/22/24 ([workflow](.github/workflows/ci.yml)) |
 | Not an unchanged starter | Own `0x53` encoder (matches the proposal's vector byte for byte), own guard, attribution, agent loop and simulator |
 | Keys never leak | Keys stay in a local `.env`; `npm run scan` (also in CI) fails on any key or recovery phrase in the repo |
 
@@ -127,6 +130,7 @@ The run writes `evidence/verify-<time>.json`, which anyone can re-check with `np
 | MCP server and CLI | Done |
 | Keyless reproduce | Done, on a public reference set ([evidence/reference-observations.json](evidence/reference-observations.json)) |
 | Live boundary run with our A/B/C accounts | Done. 7 of 7 passed, re-derived with no keys ([SUBMISSION_PROOF.md](SUBMISSION_PROOF.md)) |
+| Live MCP session and bonus C race on Atlantic | Done. 6 transactions, 7 of 7 checks ([report](evidence/session-report-2026-12-12T17-52-12-362Z.json)) |
 | Demo video | Next |
 
 ## Layout

@@ -200,3 +200,11 @@ td a{color:inherit;font-family:"JetBrains Mono",monospace;font-weight:400;font-s
   .btn:hover,.chips button:hover:not(:disabled),.rules li:hover,.brand:hover .logo{transform:none}
   .reveal{opacity:1;transform:none;transition:none}
 }
+
+.session{margin-top:28px;padding:22px;border:1.5px solid var(--line);border-radius:14px;background:var(--card)}
+.session h3{font-size:20px;margin-bottom:4px}
+.session-figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:16px 0 12px}
+.session-figs div{background:var(--night);color:var(--paper);border-radius:12px;padding:16px}
+.session-figs b{display:block;font-size:clamp(30px,3.4vw,42px);line-height:1;font-weight:800;color:#ffb347}
+.session-figs span{display:block;margin-top:8px;font-size:14px;line-height:1.4;color:#d6dde6}
+.session a{color:inherit}

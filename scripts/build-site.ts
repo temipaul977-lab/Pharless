@@ -28,5 +28,11 @@ const latest = runs.at(-1);
 const proof = latest
   ? { status: "live", file: `evidence/${latest}`, report: JSON.parse(readFileSync(join(ROOT, "evidence", latest), "utf8")) }
   : { status: "waiting" };
+const sessions = readdirSync(join(ROOT, "evidence")).filter((f) => /^session-report-.*\.json$/.test(f)).sort();
+const lastSession = sessions.at(-1);
+if (lastSession && proof.status === "live") {
+  const s = JSON.parse(readFileSync(join(ROOT, "evidence", lastSession), "utf8"));
+  Object.assign(proof, { session: { file: `evidence/${lastSession}`, summary: s.summary, race: s.steps.filter((x: { id: string }) => x.id.startsWith("C")).map((x: { result: { sent: boolean; reason: string | null }; hash?: string }) => ({ sent: x.result.sent, reason: x.result.reason, hash: x.hash ?? null })) } });
+}
 writeFileSync(join(ROOT, "site/proof.json"), JSON.stringify(proof, null, 2) + "\n");
 console.log(`site/app.js built. Proof: ${latest ?? "waiting for the live run"}.`);

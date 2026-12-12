@@ -327,5 +327,38 @@
       "declinedRequestsLeftAandBQuotaUntouched": true
     },
     "allPassed": true
+  },
+  "session": {
+    "file": "evidence/session-report-2026-12-12T17-52-12-362Z.json",
+    "summary": {
+      "mode": "broadcast",
+      "account": "0xc6066c521cF7bDDceC884a8CF206911E207F0793",
+      "transactionsSent": 6,
+      "refusedBeforeSigning": [
+        "U1: WOULD_REVERT",
+        "C2: SESSION_CAP_REACHED"
+      ],
+      "nonceAdvancedBy": 6,
+      "senderBalanceChangeWei": "0",
+      "budgetBeforeWei": "9961475000000000",
+      "budgetAfterWei": "9730325000000000",
+      "budgetUsedWei": "231150000000000",
+      "reservedPerActionWei": "38525000000000",
+      "actionsLeftOnBudget": "252",
+      "actionsLeftWithEstimatePlus20AtGasPrice": "28",
+      "bonusC": "sent, refused (SESSION_CAP_REACHED)"
+    },
+    "race": [
+      {
+        "sent": true,
+        "reason": null,
+        "hash": "0xd347923eab4a74f95c85487bc38428d05f3f25c3e9ae06441431643ea772dcde"
+      },
+      {
+        "sent": false,
+        "reason": "SESSION_CAP_REACHED",
+        "hash": null
+      }
+    ]
   }
 }

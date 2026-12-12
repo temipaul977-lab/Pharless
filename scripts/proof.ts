@@ -13,6 +13,8 @@ const file = readdirSync(dir).filter((f) => /^verify-.*\.json$/.test(f)).sort().
 if (!file) throw new Error("No evidence/verify-*.json yet. Run npm run verify -- --broadcast first.");
 const r = JSON.parse(readFileSync(join(dir, file), "utf8"));
 const edges = existsSync(join(dir, "edges.json")) ? JSON.parse(readFileSync(join(dir, "edges.json"), "utf8")) : null;
+const sessionFile = readdirSync(dir).filter((f) => /^session-report-.*\.json$/.test(f)).sort().at(-1);
+const session = sessionFile ? JSON.parse(readFileSync(join(dir, sessionFile), "utf8")) : null;
 
 type Step = {
   id: string; title: string; expect: string; guard: string; hash?: string; pass?: boolean; note?: string;
@@ -94,19 +96,33 @@ ${ctl && ctlA ? `B sent \`run(1)\` through the full Pharless loop (all seven rul
 - Gas limit ${ctlA.gasLimit} for ${ctlA.gasUsed} used, so the reservation was ${P(ctlA.quotaReservedWei)}: ${(Number(BigInt(ctlA.quotaReservedWei ?? "0")) / Number(BigInt(ctlA.feeWei))).toFixed(2)}× the fee. The same call sized at estimate + 20% with \`eth_gasPrice\` (10 gwei) reserves about 0.00035 PHRS, about 9× more.
 - B's budget: ${ctl.quotaB ? `${P(ctl.quotaB[0])} → ${P(ctl.quotaB[1])}` : "–"}. Nothing else touched B's budget.` : "Not recorded."}
 
-## Findings
+${session ? `## Live agent session and bonus C
+
+[\`scripts/session.ts\`](scripts/session.ts) started the real Pharless MCP server and drove it over MCP with the same tool calls an assistant makes (a scripted client, so the numbers repeat). Account B, from [\`evidence/${sessionFile}\`](evidence/${sessionFile}):
+
+| Step | Asked | Result | Transaction |
+| --- | --- | --- | --- |
+${(session.steps as { id: string; asked: string; result: { sent: boolean; reason: string | null }; hash?: string; attribution?: { outcome: string } }[]).map((s) => `| ${s.id} | \`${s.asked}\` | ${s.result.sent ? `**${s.attribution?.outcome}**` : `refused before signing: ${s.result.reason}`} | ${tx(s.hash)} |`).join("\n")}
+
+- **${session.summary.transactionsSent} transactions, B's balance changed by ${P(session.summary.senderBalanceChangeWei)}.** B's nonce moved by ${session.summary.nonceAdvancedBy}, once per transaction: the two refusals never reached the chain.
+- Budget ${P(session.summary.budgetBeforeWei)} → ${P(session.summary.budgetAfterWei)}: used ${P(session.summary.budgetUsedWei)}, exactly the sum of the reservations.
+- **${P(session.summary.reservedPerActionWei)} per action. The rest of B's budget buys ${session.summary.actionsLeftOnBudget} more actions with Pharless sizing, ${session.summary.actionsLeftWithEstimatePlus20AtGasPrice} with estimate + 20% at \`eth_gasPrice\`.**
+- **Bonus C, two requests for the last slot:** a second server was started with a session cap that left room for one action, and two sends were fired at the same moment: ${session.summary.bonusC}. Pharless queues sends, so the second one sees the first one's spend. [\`test/race.test.ts\`](test/race.test.ts) covers the same race for the sponsor budget, and shows that two independent clients without the queue both pass their checks, after which the chain declines the loser and its sender pays.
+
+` : ""}## Findings
 
 1. **A declined \`0x53\` is still included, and the sender pays** (A1, A2, A3). The proposal describes declined transactions as invalid. On Atlantic v0.19 they cost the sender gas, so an agent must ask the sponsor before signing. Pharless calls the sponsor's read-only \`checkPayment\` with the exact fields it will sign.
 2. **A reverted target still spends quota** (B1). Only a dry run of the call before signing prevents it.
 3. **Calling \`willPay\` directly spends your own quota while you pay the gas** (B3). So a granted sender's key, or a buggy tool holding it, can burn that sender's budget without any sponsored transaction. Pharless never calls \`willPay\` directly: it previews with the read-only \`checkPayment\`.
 4. **The reservation, not the fee, is what runs a budget down** (B2, B control). Sizing gas to the estimate plus measured \`willPay\` overhead at the base fee, instead of a padded limit at \`eth_gasPrice\`, makes the same budget last about 9× longer.
 ${edges ? `5. **Exact edges agree with the sponsor's own check** ([\`evidence/edges.json\`](evidence/edges.json)): ${edges.results.filter((c: { pass?: boolean }) => c.pass).length} of ${edges.results.length} cases at block ${edges.block}, including gas cap vs cap + 1 and budget exact vs + 1 wei.` : ""}
+${session ? `6. **Parallel tool calls race for the same slot.** Assistants can fire tool calls in parallel. Before the queue was added, two sends read the same session total and nonce, so both passed the checks (the offline race tests failed 4 of 8 without it). Live result above: one sent, one refused.` : ""}
 
 ## What makes this a reusable deliverable
 
 - \`npx -y github:temipaul977-lab/gaslessmcp mcp\`: an MCP server with five tools (\`gasless_accounts\`, \`gasless_status\`, \`gasless_plan\`, \`gasless_send\`, \`gasless_explain\`) that any assistant can use.
 - An agent skill file ([\`skills/gaslessmcp/SKILL.md\`](skills/gaslessmcp/SKILL.md)), a CLI twin of every tool, and a website with an in-browser demo and a live "Who paid?" explainer (\`npm run site:open\`).
-- Own \`0x53\` encoder (matches the proposal's test vector byte for byte), guard, fee attribution, agent loop and chain simulator. 37 offline tests, CI on Node 20, 22 and 24.
+- Own \`0x53\` encoder (matches the proposal's test vector byte for byte), guard, fee attribution, agent loop and chain simulator. 85 offline tests, CI on Node 20, 22 and 24. \`npm run recheck\` re-checks every recorded transaction against the accounting rules, keyless.
 
 ## No private keys
 

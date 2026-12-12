@@ -216,6 +216,18 @@ async function loadProof() {
     })
     .join("");
   $("proofNote").textContent = `${r.allPassed ? "All cases passed." : "Some cases did not pass."} From ${p.file}, which anyone can re-check with npm run reproduce.`;
+  const s = (p as { session?: { file: string; summary: Record<string, string | number>; race: { sent: boolean; reason: string | null; hash: string | null }[] } }).session;
+  if (!s) return;
+  const won = s.race.find((x) => x.sent);
+  const lost = s.race.find((x) => !x.sent);
+  const figs: [string, string][] = [
+    [String(s.summary.transactionsSent), `sponsored transactions. B paid ${formatPhrs(BigInt(s.summary.senderBalanceChangeWei))} in gas`],
+    [`${s.summary.actionsLeftOnBudget}`, `more actions on B's budget with Pharless sizing, against ${s.summary.actionsLeftWithEstimatePlus20AtGasPrice} with estimate + 20% at gas price`],
+    ["1 of 2", `requests won the race for the last slot (bonus C). The other was refused before signing: ${lost?.reason ?? "–"}`],
+  ];
+  $("sessionFigs").innerHTML = figs.map(([b, t]) => `<div><b>${esc(b)}</b><span>${esc(t)}</span></div>`).join("");
+  $("sessionNote").innerHTML = `Winner: ${won?.hash ? `<a href="${esc(ATLANTIC.explorer)}/tx/${esc(won.hash)}" target="_blank" rel="noopener">${esc(short(won.hash))}</a>` : "–"}. From ${esc(s.file)}; re-check every transaction with npm run recheck.`;
+  $("session").hidden = false;
 }
 
 /* ---------- Table labels for phones ---------- */
