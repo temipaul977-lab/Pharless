@@ -263,8 +263,9 @@ function steer(e: PointerEvent) {
   pt.x = e.clientX;
   pt.y = e.clientY;
   const p = pt.matrixTransform(svg.getScreenCTM()!.inverse());
-  // The beam points left from the lantern at (430,170); turn it toward the pointer, within a sensible range.
-  const deg = (Math.atan2(170 - p.y, 430 - p.x) * 180) / Math.PI;
+  // The beam points left from the lantern, drawn at (430,170) and scaled 0.72 about the tower's foot
+  // (430,470), so it sits at (430,254) in the picture. Turn it toward the pointer, within a sensible range.
+  const deg = (Math.atan2(254 - p.y, 430 - p.x) * 180) / Math.PI;
   const turn = Math.max(-40, Math.min(40, deg - 0.7));
   art.classList.add("follow");
   beam.style.transform = `rotate(${turn}deg)`;
