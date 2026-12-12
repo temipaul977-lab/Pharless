@@ -142,3 +142,8 @@ td a{color:inherit;font-family:"JetBrains Mono",monospace;font-weight:400;font-s
   .msg{max-width:94%}
   .chat{padding:16px}
 }
+.install{min-height:calc(100svh - var(--navh,64px))}
+.cmds pre{white-space:pre-wrap;overflow-wrap:anywhere;overflow-x:visible}
+.cmd{position:relative}
+.copy{justify-self:start;min-height:40px;padding:6px 14px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:600 14px Archivo,sans-serif;cursor:pointer}
+.copy:hover{border-color:var(--red)}

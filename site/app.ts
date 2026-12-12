@@ -232,8 +232,28 @@ function labelCells() {
 const nav = document.querySelector<HTMLElement>(".nav")!;
 const navObserver = new ResizeObserver(() => {
   document.documentElement.style.scrollPaddingTop = `${nav.offsetHeight + 12}px`;
+  document.documentElement.style.setProperty("--navh", `${nav.offsetHeight}px`);
 });
 navObserver.observe(nav);
+
+/* ---------- Copy buttons on install commands ---------- */
+
+for (const pre of document.querySelectorAll<HTMLPreElement>(".cmds pre")) {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.className = "copy";
+  b.textContent = "Copy";
+  b.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(pre.textContent ?? "");
+      b.textContent = "Copied";
+    } catch {
+      b.textContent = "Select and copy it by hand";
+    }
+    setTimeout(() => (b.textContent = "Copy"), 2000);
+  });
+  pre.after(b);
+}
 
 await resetDemo();
 await loadProof();
