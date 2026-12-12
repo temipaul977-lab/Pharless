@@ -227,6 +227,14 @@ function labelCells() {
   }
 }
 
+/* ---------- Anchor jumps land below the sticky header, whatever its height ---------- */
+
+const nav = document.querySelector<HTMLElement>(".nav")!;
+const navObserver = new ResizeObserver(() => {
+  document.documentElement.style.scrollPaddingTop = `${nav.offsetHeight + 12}px`;
+});
+navObserver.observe(nav);
+
 await resetDemo();
 await loadProof();
 labelCells();

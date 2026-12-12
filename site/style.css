@@ -133,3 +133,12 @@ td a{color:inherit;font-family:"JetBrains Mono",monospace;font-weight:400;font-s
 .examples button:hover{border-color:var(--beam)}
 .verdict a{color:var(--beam)}
 .chat{max-height:520px;overflow-y:auto}
+.msg,.verdict p,dd,td{overflow-wrap:anywhere}
+@media(max-width:600px){
+  .nav{gap:6px 12px;padding-block:8px}
+  .links{flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none;margin-inline:-6px}
+  .links::-webkit-scrollbar{display:none}
+  .links a{flex:none;white-space:nowrap}
+  .msg{max-width:94%}
+  .chat{padding:16px}
+}
