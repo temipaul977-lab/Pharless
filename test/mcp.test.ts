@@ -8,7 +8,7 @@ async function connect() {
     new StdioClientTransport({
       command: process.execPath,
       args: ["--import", "tsx", "src/server.ts"],
-      env: { ...process.env, PRIVATE_KEY_A: "0x" + "11".repeat(32), PRIVATE_KEY_B: "", PRIVATE_KEY_C: "", ADDRESS_B: "0xc6066c521cF7bDDceC884a8CF206911E207F0793" } as Record<string, string>,
+      env: { ...process.env, PRIVATE_KEY_A: "0x" + "11".repeat(32), PRIVATE_KEY_B: "", PRIVATE_KEY_C: "", ADDRESS_A: "", ADDRESS_B: "0xc6066c521cF7bDDceC884a8CF206911E207F0793", ADDRESS_C: "", GASLESS_ENV_FILE: "" } as Record<string, string>,
     }),
   );
   return client;
