@@ -13,7 +13,8 @@
     "edges": "tsx scripts/edges.ts",
     "scan": "tsx scripts/scan.ts",
     "site": "tsx scripts/build-site.ts",
-    "site:open": "tsx scripts/serve-site.ts"
+    "site:open": "tsx scripts/serve-site.ts",
+    "proof": "tsx scripts/proof.ts"
   },
   "license": "MIT",
   "dependencies": {

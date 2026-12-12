@@ -47,8 +47,8 @@ The demo runs the real agent code against `src/simulator.ts`, an in-memory Atlan
 | --- | --- |
 | Practical engineering value | An MCP server any agent can plug into ([tools](#the-tools-the-agent-gets)), seven rules enforced in code ([table](#gaslessmcp)), ~9× more actions per budget from thrifty sizing ([why](docs/FEE_ATTRIBUTION.md#thrifty-sizing)), and an [agent skill file](skills/gaslessmcp/SKILL.md) |
 | Boundary-verification script | [`scripts/verify.ts`](scripts/verify.ts): cases A1–A3 (identity and call isolation), B1–B3 (fee attribution and quota), B control. [Table below](#boundary-verification) |
-| Confirmed receipts for at least 2 boundary cases | `evidence/verify-<time>.json` from the live run, each hash linked to the explorer (see [Status](#status)) |
-| Successful Account B control transaction | The `B-control` entry in the same file, sent through the full safety loop |
+| Confirmed receipts for at least 2 boundary cases | **7 of 7 passed on Atlantic**: [SUBMISSION_PROOF.md](SUBMISSION_PROOF.md), from [`evidence/verify-2026-12-12T16-41-24-211Z.json`](evidence/verify-2026-12-12T16-41-24-211Z.json) |
+| Successful Account B control transaction | [`0x63e4bafc…3e77d2`](https://atlantic.pharosscan.xyz/tx/0x63e4bafc24aa71bcd6f1bb16a46e32d52f8995962a867f8e796f14f18e3e77d2): sponsored through the full safety loop, B paid 0 |
 | Exact edges, not just happy paths | [`scripts/edges.ts`](scripts/edges.ts) and [`evidence/edges.json`](evidence/edges.json): nine sponsor checks at one pinned block |
 | Fee attribution that holds up | [`src/explain.ts`](src/explain.ts) and [docs/FEE_ATTRIBUTION.md](docs/FEE_ATTRIBUTION.md): `payer` field, receipt, `QuotaReserved` log, balance and budget at N−1 and N, never the shared vault |
 | Reproducibility | `npm run reproduce` (keyless), pinned lockfile, CI on Node 20/22/24 ([workflow](.github/workflows/ci.yml)) |
@@ -119,8 +119,8 @@ The run writes `evidence/verify-<time>.json`, which anyone can re-check with `np
 | Fee attribution (`explain`) | Done. Checked against live Atlantic transactions |
 | MCP server and CLI | Done |
 | Keyless reproduce | Done, on a public reference set ([evidence/reference-observations.json](evidence/reference-observations.json)) |
-| Live boundary run with our A/B/C accounts | Waiting for the organizers to activate and fund our accounts |
-| Demo video | After the live run |
+| Live boundary run with our A/B/C accounts | Done. 7 of 7 passed, re-derived with no keys ([SUBMISSION_PROOF.md](SUBMISSION_PROOF.md)) |
+| Demo video | Next |
 
 ## Layout
 

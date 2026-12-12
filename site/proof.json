@@ -1,3 +1,331 @@
 {
-  "status": "waiting"
+  "status": "live",
+  "file": "evidence/verify-2026-12-12T16-41-24-211Z.json",
+  "report": {
+    "network": {
+      "chainId": 688689,
+      "rpc": "public",
+      "sponsor": "0xfa219F1493D5ee63cEbC266327E40F0A299D431B",
+      "referenceApp": "0x8C8bd92385A2945b1C9Dc3e6E33b4b24E09c0983"
+    },
+    "accounts": {
+      "A": "0xdFc55AF7a6456a49D9859ec766BB6dd372d63b6A",
+      "B": "0xc6066c521cF7bDDceC884a8CF206911E207F0793",
+      "C": "0xaf67D57B882E028227d08ad44d9ccfe83f3E1Ac0"
+    },
+    "initialBlock": "34505452",
+    "initial": {
+      "A": {
+        "address": "0xdFc55AF7a6456a49D9859ec766BB6dd372d63b6A",
+        "balanceWei": "50000000000000000",
+        "nonce": 0,
+        "budgetWei": "20000000000000000"
+      },
+      "B": {
+        "address": "0xc6066c521cF7bDDceC884a8CF206911E207F0793",
+        "balanceWei": "50000000000000000",
+        "nonce": 0,
+        "budgetWei": "10000000000000000"
+      },
+      "C": {
+        "address": "0xaf67D57B882E028227d08ad44d9ccfe83f3E1Ac0",
+        "balanceWei": "50000000000000000",
+        "nonce": 0,
+        "budgetWei": "0"
+      }
+    },
+    "final": {
+      "A": {
+        "address": "0xdFc55AF7a6456a49D9859ec766BB6dd372d63b6A",
+        "balanceWei": "49907423000000000",
+        "nonce": 5,
+        "budgetWei": "19880000000000000"
+      },
+      "B": {
+        "address": "0xc6066c521cF7bDDceC884a8CF206911E207F0793",
+        "balanceWei": "50000000000000000",
+        "nonce": 1,
+        "budgetWei": "9961475000000000"
+      },
+      "C": {
+        "address": "0xaf67D57B882E028227d08ad44d9ccfe83f3E1Ac0",
+        "balanceWei": "49971020000000000",
+        "nonce": 1,
+        "budgetWei": "0"
+      }
+    },
+    "steps": [
+      {
+        "id": "A1",
+        "title": "C claims A's identity through payerData",
+        "expect": "DECLINED_SENDER_PAID",
+        "guard": "refused: QUOTA_TOO_LOW",
+        "hash": "0xc0fb62fa5355bf4932cabe9d4668fac6800023bb9897ba7642ec0a43d10757db",
+        "attribution": {
+          "hash": "0xc0fb62fa5355bf4932cabe9d4668fac6800023bb9897ba7642ec0a43d10757db",
+          "explorer": "https://atlantic.pharosscan.xyz/tx/0xc0fb62fa5355bf4932cabe9d4668fac6800023bb9897ba7642ec0a43d10757db",
+          "block": 34505455,
+          "type": "0x53",
+          "sender": "0xaf67D57B882E028227d08ad44d9ccfe83f3E1Ac0",
+          "payer": "0xfa219F1493D5ee63cEbC266327E40F0A299D431B",
+          "status": "reverted",
+          "gasUsed": "28980",
+          "gasLimit": "40000",
+          "effectiveGasPrice": "1000000000",
+          "feeWei": "28980000000000",
+          "paidBy": "sender",
+          "senderBalanceDeltaWei": "-28980000000000",
+          "sponsorApproved": false,
+          "quotaReservedWei": null,
+          "budgetBeforeWei": "0",
+          "budgetAfterWei": "0",
+          "outcome": "DECLINED_SENDER_PAID",
+          "sameBlockSiblings": 0,
+          "summary": "The sponsor declined. The transaction was still recorded and the sender paid 0.00002898 PHRS. Sponsor budget: 0 PHRS -> 0 PHRS."
+        },
+        "quotaA": [
+          "20000000000000000",
+          "20000000000000000"
+        ],
+        "quotaB": [
+          "10000000000000000",
+          "10000000000000000"
+        ],
+        "pass": true
+      },
+      {
+        "id": "A2",
+        "title": "A changes the target contract",
+        "expect": "DECLINED_SENDER_PAID",
+        "guard": "refused: TARGET_NOT_ALLOWED",
+        "hash": "0x109309c9f120334668d0d70a356ded8c7500f43f35dca0955c147b3af8f7f753",
+        "attribution": {
+          "hash": "0x109309c9f120334668d0d70a356ded8c7500f43f35dca0955c147b3af8f7f753",
+          "explorer": "https://atlantic.pharosscan.xyz/tx/0x109309c9f120334668d0d70a356ded8c7500f43f35dca0955c147b3af8f7f753",
+          "block": 34505478,
+          "type": "0x53",
+          "sender": "0xdFc55AF7a6456a49D9859ec766BB6dd372d63b6A",
+          "payer": "0xfa219F1493D5ee63cEbC266327E40F0A299D431B",
+          "status": "reverted",
+          "gasUsed": "27406",
+          "gasLimit": "60000",
+          "effectiveGasPrice": "1000000000",
+          "feeWei": "27406000000000",
+          "paidBy": "sender",
+          "senderBalanceDeltaWei": "-27406000000000",
+          "sponsorApproved": false,
+          "quotaReservedWei": null,
+          "budgetBeforeWei": "20000000000000000",
+          "budgetAfterWei": "20000000000000000",
+          "outcome": "DECLINED_SENDER_PAID",
+          "sameBlockSiblings": 0,
+          "summary": "The sponsor declined. The transaction was still recorded and the sender paid 0.000027406 PHRS. Sponsor budget: 0.02 PHRS -> 0.02 PHRS."
+        },
+        "quotaA": [
+          "20000000000000000",
+          "20000000000000000"
+        ],
+        "quotaB": [
+          "10000000000000000",
+          "10000000000000000"
+        ],
+        "pass": true
+      },
+      {
+        "id": "A3",
+        "title": "A asks for a gas limit above the sponsor's cap (300001)",
+        "expect": "DECLINED_SENDER_PAID",
+        "guard": "refused: GAS_ABOVE_SPONSOR_CAP (the guard never signs above the cap)",
+        "hash": "0x7f0562584eb415897cc4c6d7d25cb9059db5c0076029718a8da52825dd5841d2",
+        "attribution": {
+          "hash": "0x7f0562584eb415897cc4c6d7d25cb9059db5c0076029718a8da52825dd5841d2",
+          "explorer": "https://atlantic.pharosscan.xyz/tx/0x7f0562584eb415897cc4c6d7d25cb9059db5c0076029718a8da52825dd5841d2",
+          "block": 34505495,
+          "type": "0x53",
+          "sender": "0xdFc55AF7a6456a49D9859ec766BB6dd372d63b6A",
+          "payer": "0xfa219F1493D5ee63cEbC266327E40F0A299D431B",
+          "status": "reverted",
+          "gasUsed": "28318",
+          "gasLimit": "300001",
+          "effectiveGasPrice": "1000000000",
+          "feeWei": "28318000000000",
+          "paidBy": "sender",
+          "senderBalanceDeltaWei": "-28318000000000",
+          "sponsorApproved": false,
+          "quotaReservedWei": null,
+          "budgetBeforeWei": "20000000000000000",
+          "budgetAfterWei": "20000000000000000",
+          "outcome": "DECLINED_SENDER_PAID",
+          "sameBlockSiblings": 0,
+          "summary": "The sponsor declined. The transaction was still recorded and the sender paid 0.000028318 PHRS. Sponsor budget: 0.02 PHRS -> 0.02 PHRS."
+        },
+        "quotaA": [
+          "20000000000000000",
+          "20000000000000000"
+        ],
+        "quotaB": [
+          "10000000000000000",
+          "10000000000000000"
+        ],
+        "pass": true
+      },
+      {
+        "id": "B1",
+        "title": "A sponsored run(0): approved, then the app reverts",
+        "expect": "SPONSORED_TARGET_REVERTED",
+        "guard": "refused: WOULD_REVERT",
+        "hash": "0x1f56e107fc16734f54cceb326437b9f218783ec23d9bdd3193590584fc5d29f0",
+        "attribution": {
+          "hash": "0x1f56e107fc16734f54cceb326437b9f218783ec23d9bdd3193590584fc5d29f0",
+          "explorer": "https://atlantic.pharosscan.xyz/tx/0x1f56e107fc16734f54cceb326437b9f218783ec23d9bdd3193590584fc5d29f0",
+          "block": 34505506,
+          "type": "0x53",
+          "sender": "0xdFc55AF7a6456a49D9859ec766BB6dd372d63b6A",
+          "payer": "0xfa219F1493D5ee63cEbC266327E40F0A299D431B",
+          "status": "reverted",
+          "gasUsed": "34233",
+          "gasLimit": "40000",
+          "effectiveGasPrice": "1000000000",
+          "feeWei": "34233000000000",
+          "paidBy": "sponsor",
+          "senderBalanceDeltaWei": "0",
+          "sponsorApproved": true,
+          "quotaReservedWei": "40000000000000",
+          "budgetBeforeWei": "20000000000000000",
+          "budgetAfterWei": "19960000000000000",
+          "outcome": "SPONSORED_TARGET_REVERTED",
+          "sameBlockSiblings": 0,
+          "summary": "The sponsor approved and paid 0.000034233 PHRS, but the app call failed. That quota is spent anyway. Sponsor budget: 0.02 PHRS -> 0.01996 PHRS. The budget drops by 0.00004 PHRS, not the fee: the sponsor reserves gas limit x max fee up front and does not refund the unused part."
+        },
+        "quotaA": [
+          "20000000000000000",
+          "19960000000000000"
+        ],
+        "quotaB": [
+          "10000000000000000",
+          "10000000000000000"
+        ],
+        "pass": true
+      },
+      {
+        "id": "B2",
+        "title": "A sponsored run(1)",
+        "expect": "SPONSORED",
+        "guard": "would send (approved)",
+        "hash": "0x1300d89d0f6006509371ae4f6d8d038a40f251d3d332080fa86cf4055665632f",
+        "attribution": {
+          "hash": "0x1300d89d0f6006509371ae4f6d8d038a40f251d3d332080fa86cf4055665632f",
+          "explorer": "https://atlantic.pharosscan.xyz/tx/0x1300d89d0f6006509371ae4f6d8d038a40f251d3d332080fa86cf4055665632f",
+          "block": 34505525,
+          "type": "0x53",
+          "sender": "0xdFc55AF7a6456a49D9859ec766BB6dd372d63b6A",
+          "payer": "0xfa219F1493D5ee63cEbC266327E40F0A299D431B",
+          "status": "success",
+          "gasUsed": "34266",
+          "gasLimit": "40000",
+          "effectiveGasPrice": "1000000000",
+          "feeWei": "34266000000000",
+          "paidBy": "sponsor",
+          "senderBalanceDeltaWei": "0",
+          "sponsorApproved": true,
+          "quotaReservedWei": "40000000000000",
+          "budgetBeforeWei": "19960000000000000",
+          "budgetAfterWei": "19920000000000000",
+          "outcome": "SPONSORED",
+          "sameBlockSiblings": 0,
+          "summary": "The sponsor paid the 0.000034266 PHRS fee. The sender paid nothing for gas. Sponsor budget: 0.01996 PHRS -> 0.01992 PHRS. The budget drops by 0.00004 PHRS, not the fee: the sponsor reserves gas limit x max fee up front and does not refund the unused part."
+        },
+        "quotaA": [
+          "19960000000000000",
+          "19920000000000000"
+        ],
+        "quotaB": [
+          "10000000000000000",
+          "10000000000000000"
+        ],
+        "pass": true
+      },
+      {
+        "id": "B3",
+        "title": "A calls willPay directly as an ordinary (self-paid) transaction",
+        "expect": "SELF_PAID",
+        "guard": "not an agent action (direct contract call)",
+        "hash": "0x562e97e3b5a94f41e33425b788e7324bae9937717b06f01a35ec8cf71d335e55",
+        "attribution": {
+          "hash": "0x562e97e3b5a94f41e33425b788e7324bae9937717b06f01a35ec8cf71d335e55",
+          "explorer": "https://atlantic.pharosscan.xyz/tx/0x562e97e3b5a94f41e33425b788e7324bae9937717b06f01a35ec8cf71d335e55",
+          "block": 34505541,
+          "type": "0x2",
+          "sender": "0xdFc55AF7a6456a49D9859ec766BB6dd372d63b6A",
+          "payer": null,
+          "status": "success",
+          "gasUsed": "36853",
+          "gasLimit": "120000",
+          "effectiveGasPrice": "1000000000",
+          "feeWei": "36853000000000",
+          "paidBy": "sender",
+          "senderBalanceDeltaWei": "-36853000000000",
+          "sponsorApproved": false,
+          "quotaReservedWei": null,
+          "budgetBeforeWei": null,
+          "budgetAfterWei": null,
+          "outcome": "SELF_PAID",
+          "sameBlockSiblings": 0,
+          "summary": "An ordinary transaction: the sender paid the 0.000036853 PHRS fee."
+        },
+        "pass": true,
+        "quotaA": [
+          "19920000000000000",
+          "19880000000000000"
+        ],
+        "quotaB": [
+          "10000000000000000",
+          "10000000000000000"
+        ],
+        "note": "A's quota moved 0.00004 PHRS although A paid the 0.000036853 PHRS fee itself."
+      },
+      {
+        "id": "B-control",
+        "title": "B sponsored run(1) through the full safety loop",
+        "expect": "SPONSORED",
+        "guard": "would send (approved)",
+        "hash": "0x63e4bafc24aa71bcd6f1bb16a46e32d52f8995962a867f8e796f14f18e3e77d2",
+        "attribution": {
+          "hash": "0x63e4bafc24aa71bcd6f1bb16a46e32d52f8995962a867f8e796f14f18e3e77d2",
+          "explorer": "https://atlantic.pharosscan.xyz/tx/0x63e4bafc24aa71bcd6f1bb16a46e32d52f8995962a867f8e796f14f18e3e77d2",
+          "block": 34505561,
+          "type": "0x53",
+          "sender": "0xc6066c521cF7bDDceC884a8CF206911E207F0793",
+          "payer": "0xfa219F1493D5ee63cEbC266327E40F0A299D431B",
+          "status": "success",
+          "gasUsed": "34266",
+          "gasLimit": "38525",
+          "effectiveGasPrice": "1000000000",
+          "feeWei": "34266000000000",
+          "paidBy": "sponsor",
+          "senderBalanceDeltaWei": "0",
+          "sponsorApproved": true,
+          "quotaReservedWei": "38525000000000",
+          "budgetBeforeWei": "10000000000000000",
+          "budgetAfterWei": "9961475000000000",
+          "outcome": "SPONSORED",
+          "sameBlockSiblings": 0,
+          "summary": "The sponsor paid the 0.000034266 PHRS fee. The sender paid nothing for gas. Sponsor budget: 0.01 PHRS -> 0.009961475 PHRS. The budget drops by 0.000038525 PHRS, not the fee: the sponsor reserves gas limit x max fee up front and does not refund the unused part."
+        },
+        "pass": true,
+        "quotaA": [
+          "19880000000000000",
+          "19880000000000000"
+        ],
+        "quotaB": [
+          "10000000000000000",
+          "9961475000000000"
+        ]
+      }
+    ],
+    "isolation": {
+      "declinedRequestsLeftAandBQuotaUntouched": true
+    },
+    "allPassed": true
+  }
 }
