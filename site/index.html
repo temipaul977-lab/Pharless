@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pharless</title>
+<meta name="description" content="Pharless lets any AI assistant act on Pharos with gas paid by a sponsor, inside limits the user sets. Try it in your browser, check who paid for any transaction, and see the live boundary proof.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav band">
+  <a class="brand" href="#top" aria-label="Pharless home">
+    <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path d="M12 30 14 11h4l2 19z" fill="var(--paper)"/><path d="M12.6 24h6.8l.4 3h-7.6zM13.4 16.5h5.2l.4 3h-6z" fill="var(--red)"/><rect x="13" y="6" width="6" height="5" rx="1" fill="var(--beam)"/><path d="M12 6h8l-4-4z" fill="var(--red)"/></svg>
+    Pharless
+  </a>
+  <nav class="links">
+    <a href="#try">Try it</a>
+    <a href="#rules">Rules</a>
+    <a href="#proof">Proof</a>
+    <a href="#explain">Who paid?</a>
+    <a href="#install">Install</a>
+    <a href="https://github.com/temipaul977-lab/gaslessmcp" class="gh">GitHub</a>
+  </nav>
+</header>
+
+<main id="top">
+
+<section class="hero band">
+  <div class="hero-copy">
+    <h1>Let your AI act on Pharos without paying gas, and without draining the sponsor.</h1>
+    <p class="lede">Pharless plugs into Claude, Cursor or any MCP assistant. Every action becomes a Pharos sponsored transaction, so the sponsor pays the gas. Seven rules in code stop the assistant before it signs anything that would waste the sponsor's budget.</p>
+    <div class="ctas">
+      <a class="btn primary" href="#try">Try it in your browser</a>
+      <a class="btn" href="#install">Add it to your assistant</a>
+    </div>
+    <p class="small">Pharos Atlantic testnet, chain 688689. Built for Build Gasless on Pharos, Track 3.</p>
+  </div>
+  <figure class="hero-art" aria-label="A lighthouse at night guiding a ship past the rocks">
+    <svg viewBox="0 0 600 560" preserveAspectRatio="xMidYMid slice" role="img">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#07111f"/><stop offset="1" stop-color="#16314d"/></linearGradient>
+        <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#123049"/><stop offset="1" stop-color="#081624"/></linearGradient>
+        <linearGradient id="ray" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#fff1c7" stop-opacity=".85"/><stop offset="1" stop-color="#fff1c7" stop-opacity="0"/></linearGradient>
+        <linearGradient id="tower" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f6f1e7"/><stop offset=".6" stop-color="#e7e0d2"/><stop offset="1" stop-color="#b9b2a5"/></linearGradient>
+        <clipPath id="tw"><path d="M392 470 404 200h52l12 270z"/></clipPath>
+      </defs>
+      <rect width="600" height="560" fill="url(#sky)"/>
+      <g fill="#dfe8f5" opacity=".8">
+        <circle cx="60" cy="50" r="1.4"/><circle cx="140" cy="95" r="1"/><circle cx="220" cy="40" r="1.6"/><circle cx="300" cy="120" r="1"/><circle cx="520" cy="60" r="1.3"/><circle cx="560" cy="150" r="1"/><circle cx="90" cy="170" r="1.1"/><circle cx="250" cy="200" r="1"/>
+      </g>
+      <circle cx="120" cy="110" r="26" fill="#e9eef6" opacity=".9"/><circle cx="131" cy="102" r="24" fill="#0b1829"/>
+      <g class="beam"><path d="M430 170 0 70v190z" fill="url(#ray)"/></g>
+      <path d="M0 360c80-10 160 6 240-2s160-14 240-6 90 8 120 4v204H0z" fill="#1b3a57"/>
+      <path d="M0 330h600v230H0z" fill="url(#sea)"/>
+      <path d="M0 360c60-8 120 4 180 0s140-10 210 0 150 6 210-2" stroke="#2c5476" stroke-width="2" fill="none"/>
+      <path d="M0 410c80-6 150 6 230 0s160-8 240 0 100 4 130 0" stroke="#24486a" stroke-width="2" fill="none"/>
+      <path d="M40 300 0 70v40l40 190" fill="#fff1c7" opacity=".06"/>
+      <g transform="translate(110 318)">
+        <path d="M0 22h96l-14 16H12z" fill="#e8463a"/><path d="M12 38h70l-6 4H18z" fill="#9b2a22"/>
+        <path d="M40 22V-8l30 30z" fill="#f6f1e7"/><path d="M40 22V-8L20 22z" fill="#c9c2b5"/>
+        <path d="M-10 44h120" stroke="#fff1c7" stroke-opacity=".25" stroke-width="2"/>
+      </g>
+      <path d="M330 470c20-40 60-56 110-56s110 14 140 56l20 90H320z" fill="#0e1e2d"/>
+      <path d="M350 470c24-30 60-40 96-40" stroke="#2a4157" stroke-width="3" fill="none"/>
+      <g clip-path="url(#tw)">
+        <rect x="380" y="190" width="100" height="290" fill="url(#tower)"/>
+        <rect x="380" y="250" width="100" height="40" fill="#e4402f"/>
+        <rect x="380" y="350" width="100" height="40" fill="#e4402f"/>
+        <rect x="380" y="430" width="100" height="40" fill="#e4402f"/>
+        <rect x="440" y="190" width="40" height="290" fill="#000" opacity=".18"/>
+      </g>
+      <rect x="396" y="192" width="68" height="10" rx="2" fill="#2a2f36"/>
+      <rect x="406" y="150" width="48" height="42" rx="4" fill="#fff1c7"/>
+      <path d="M418 150v42M430 150v42M442 150v42" stroke="#d9c58f" stroke-width="2"/>
+      <path d="M400 150h60l-30-26z" fill="#e4402f"/><path d="M430 124v-10" stroke="#2a2f36" stroke-width="3"/>
+      <rect x="420" y="300" width="14" height="22" rx="7" fill="#1d2b38"/>
+    </svg>
+  </figure>
+</section>
+
+<section class="figures band" aria-label="Key figures">
+  <div class="fig"><b>~9×</b><span>more actions from the same sponsor budget, because gas is sized to the base fee</span></div>
+  <div class="fig"><b>7</b><span>safety rules the assistant cannot switch off</span></div>
+  <div class="fig"><b>0</b><span>PHRS paid by the user for a sponsored action</span></div>
+  <div class="fig"><b>5</b><span>tools: accounts, status, plan, send, explain</span></div>
+</section>
+
+<section id="try" class="band try">
+  <div class="sec-head">
+    <h2>Watch an assistant use it</h2>
+    <p>This runs the real Pharless agent in your browser against a simulated Atlantic chain that follows the sponsor's published rules. No wallet, no keys.</p>
+  </div>
+  <div class="console">
+    <div class="chat" id="chat">
+      <div class="msg user">Check my Pharos account A, then run 3 gasless actions.</div>
+      <div class="msg bot"><span class="tool">gasless_status</span> Account A is ready to run gasless. Sponsor budget left: 0.01 PHRS.</div>
+      <div class="msg bot"><span class="tool">gasless_send</span> Sent. The sponsor paid the 0.000034266 PHRS fee. You paid nothing for gas.</div>
+      <div class="msg bot stop"><span class="tool">gasless_send</span> Not sent: SESSION_CAP_REACHED. This would go over the limit you set for this session.</div>
+    </div>
+    <div class="side">
+      <h3>Try a request</h3>
+      <div class="chips" id="chips">
+        <button type="button">Run one action</button>
+        <button type="button">Try run(0), which fails</button>
+        <button type="button">Send as account C</button>
+        <button type="button">Keep going until the limit</button>
+      </div>
+      <div class="meter"><div class="meter-top"><span>Session limit used</span><b id="meterTxt">0.000077 of 0.00011 PHRS</b></div><div class="bar"><i style="width:70%"></i></div></div>
+      <div class="meter"><div class="meter-top"><span>A's own balance change</span><b>0 PHRS</b></div></div>
+      <p class="small">Preview of the design. The buttons come alive in the next step.</p>
+    </div>
+  </div>
+</section>
+
+<section id="rules" class="band rules">
+  <div class="sec-head">
+    <h2>Every send passes seven checks before it is signed</h2>
+    <p>On Atlantic a declined sponsored transaction is still recorded, and the sender pays. An approved call that fails still spends the sponsor's quota. So Pharless checks first and stops with a reason the assistant can repeat.</p>
+  </div>
+  <ol class="steps">
+    <li><b>Allowed contract, no value</b><span>Only contracts the user listed. Never sends PHRS.</span></li>
+    <li><b>Account is activated</b><span>Pharos only accepts senders that exist on-chain.</span></li>
+    <li><b>Dry run succeeds</b><span>A call that would fail is stopped, so no quota burns.</span></li>
+    <li><b>Under the sponsor's gas cap</b><span>Checked against the sponsor's own limit.</span></li>
+    <li><b>Inside the session limit</b><span>A spending cap only the user can change.</span></li>
+    <li><b>The sponsor says yes</b><span>Its read-only check must approve these exact fields.</span></li>
+    <li><b>No self-paying</b><span>Unless the user switched it on.</span></li>
+  </ol>
+</section>
+
+<section id="proof" class="band proof">
+  <div class="sec-head">
+    <h2>Boundary proof on Atlantic</h2>
+    <p>Each case is first checked by the rules, then sent with the rules bypassed to prove on-chain what they prevent. Every row links to its transaction.</p>
+  </div>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Case</th><th>What is tried</th><th>Expected</th><th>Result</th></tr></thead>
+    <tbody id="proofRows">
+      <tr><td>A1</td><td>C claims A's identity</td><td>Declined, A and B quotas unchanged</td><td class="wait">Waiting for live run</td></tr>
+      <tr><td>A2</td><td>A calls a different contract</td><td>Declined, quotas unchanged</td><td class="wait">Waiting for live run</td></tr>
+      <tr><td>A3</td><td>A asks for gas over the cap</td><td>Declined, quotas unchanged</td><td class="wait">Waiting for live run</td></tr>
+      <tr><td>B1</td><td>A sends run(0)</td><td>Sponsor pays, call fails, quota spent</td><td class="wait">Waiting for live run</td></tr>
+      <tr><td>B2</td><td>A sends run(1)</td><td>Sponsored</td><td class="wait">Waiting for live run</td></tr>
+      <tr><td>B control</td><td>B through the full Pharless loop</td><td>Sponsored, B untouched by the rest</td><td class="wait">Waiting for live run</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="explain" class="band explain">
+  <div class="sec-head">
+    <h2>Who paid for this transaction?</h2>
+    <p>Paste any Atlantic transaction hash. Pharless reads the live chain and tells you if the sponsor approved it, if the call worked, and who paid the fee.</p>
+  </div>
+  <form class="ask" id="askForm">
+    <label for="txHash" class="small">Transaction hash</label>
+    <div class="row"><input id="txHash" type="text" inputmode="text" autocomplete="off" spellcheck="false" value="0x3e3c74016c1b27f8f444fdf3b98b69f4ce605717f7c532dff300ae3a4d862a12"><button class="btn primary" type="submit">Explain</button></div>
+  </form>
+  <div class="verdict">
+    <div class="tag rev">Sponsored, call failed</div>
+    <p>The sponsor approved and paid the fee, but the app call failed. That quota is spent anyway.</p>
+    <dl><div><dt>Paid by</dt><dd>Sponsor</dd></div><div><dt>Sender's balance change</dt><dd>0 PHRS</dd></div><div><dt>Quota reserved</dt><dd>from the QuotaReserved log</dd></div></dl>
+  </div>
+</section>
+
+<section id="install" class="band install">
+  <div class="sec-head">
+    <h2>Add it to your assistant</h2>
+    <p>Node 20 or newer. Your keys stay in a local .env file and are never shown to the assistant.</p>
+  </div>
+  <div class="cmds">
+    <div><h3>See it work, no keys</h3><pre><code>npx -y github:temipaul977-lab/gaslessmcp demo</code></pre></div>
+    <div><h3>Get the config for Claude Desktop or Cursor</h3><pre><code>npx -y github:temipaul977-lab/gaslessmcp config</code></pre></div>
+    <div><h3>Check everything from a clone</h3><pre><code>npm ci &amp;&amp; npm test &amp;&amp; npm run reproduce</code></pre></div>
+  </div>
+</section>
+
+</main>
+
+<footer class="band foot">
+  <span>Pharless. MIT licensed. Testnet only: never use a wallet with real funds.</span>
+  <a href="https://github.com/temipaul977-lab/gaslessmcp">Source on GitHub</a>
+</footer>
+
+</body>
+</html>
