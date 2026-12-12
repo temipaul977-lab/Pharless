@@ -1,0 +1,61 @@
+{
+  "note": "Public ChallengeSponsor transactions by other participants, used so `npm run reproduce` works before our own run. Re-derived from chain data only.",
+  "steps": [
+    {
+      "id": "ref-1",
+      "title": "Another participant's sponsored run(1)",
+      "hash": "0xbae307e3a52058838623214b04d1368e8b83ecc9220a1a611cd1c36d1103944a",
+      "expect": "SPONSORED",
+      "attribution": {
+        "hash": "0xbae307e3a52058838623214b04d1368e8b83ecc9220a1a611cd1c36d1103944a",
+        "explorer": "https://atlantic.pharosscan.xyz/tx/0xbae307e3a52058838623214b04d1368e8b83ecc9220a1a611cd1c36d1103944a",
+        "block": 34491212,
+        "type": "0x53",
+        "sender": "0x28a1dEb4596ad7c1de1f8b8a7CC5b8c175Cf4BF8",
+        "payer": "0xfa219F1493D5ee63cEbC266327E40F0A299D431B",
+        "status": "success",
+        "gasUsed": "34266",
+        "gasLimit": "53477",
+        "effectiveGasPrice": "1000000000",
+        "feeWei": "34266000000000",
+        "paidBy": "sponsor",
+        "senderBalanceDeltaWei": "0",
+        "sponsorApproved": true,
+        "quotaReservedWei": "64172400000000",
+        "budgetBeforeWei": "18114965600000000",
+        "budgetAfterWei": "18050793200000000",
+        "outcome": "SPONSORED",
+        "sameBlockSiblings": 0,
+        "summary": "The sponsor paid the 0.000034266 PHRS fee. The sender paid nothing for gas. Sponsor budget: 0.0181149656 PHRS -> 0.0180507932 PHRS."
+      }
+    },
+    {
+      "id": "ref-2",
+      "title": "Another participant's sponsored run(0): approved, app reverted",
+      "hash": "0x3e3c74016c1b27f8f444fdf3b98b69f4ce605717f7c532dff300ae3a4d862a12",
+      "expect": "SPONSORED_TARGET_REVERTED",
+      "attribution": {
+        "hash": "0x3e3c74016c1b27f8f444fdf3b98b69f4ce605717f7c532dff300ae3a4d862a12",
+        "explorer": "https://atlantic.pharosscan.xyz/tx/0x3e3c74016c1b27f8f444fdf3b98b69f4ce605717f7c532dff300ae3a4d862a12",
+        "block": 34483704,
+        "type": "0x53",
+        "sender": "0xcdE6760ad0b4fF52Bcf626A35299C6808d935E57",
+        "payer": "0xfa219F1493D5ee63cEbC266327E40F0A299D431B",
+        "status": "reverted",
+        "gasUsed": "34233",
+        "gasLimit": "37693",
+        "effectiveGasPrice": "1000000000",
+        "feeWei": "34233000000000",
+        "paidBy": "sponsor",
+        "senderBalanceDeltaWei": "0",
+        "sponsorApproved": true,
+        "quotaReservedWei": "75386000000000",
+        "budgetBeforeWei": "20000000000000000",
+        "budgetAfterWei": "19924614000000000",
+        "outcome": "SPONSORED_TARGET_REVERTED",
+        "sameBlockSiblings": 0,
+        "summary": "The sponsor approved and paid 0.000034233 PHRS, but the app call failed. That quota is spent anyway. Sponsor budget: 0.02 PHRS -> 0.019924614 PHRS."
+      }
+    }
+  ]
+}

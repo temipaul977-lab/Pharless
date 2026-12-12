@@ -202,7 +202,7 @@ export class GaslessAgent {
     const naive = ((est * 12n) / 10n) * gasPrice; // estimate + 20% at eth_gasPrice
     const capLeft = this.policy.sessionCapWei - this.sessionReservedWei;
     return {
-      account: label.toUpperCase(),
+      account: /^0x/.test(label) ? label : label.toUpperCase(),
       budgetLeft: formatPhrs(p.sponsor.remainingWei),
       perActionReserve: formatPhrs(ours),
       actionsLeftWithThriftySizing: actionsAffordable(p.sponsor.remainingWei, ours).toString(),
