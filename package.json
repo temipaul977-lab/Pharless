@@ -12,7 +12,8 @@
     "demo": "tsx src/demo.ts",
     "edges": "tsx scripts/edges.ts",
     "scan": "tsx scripts/scan.ts",
-    "site": "tsx scripts/build-site.ts"
+    "site": "tsx scripts/build-site.ts",
+    "site:open": "tsx scripts/serve-site.ts"
   },
   "license": "MIT",
   "dependencies": {
