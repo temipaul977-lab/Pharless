@@ -9,7 +9,8 @@
     "cli": "tsx src/cli.ts",
     "verify": "tsx scripts/verify.ts",
     "reproduce": "tsx scripts/reproduce.ts",
-    "demo": "tsx scripts/demo.ts"
+    "demo": "tsx scripts/demo.ts",
+    "edges": "tsx scripts/edges.ts"
   },
   "license": "MIT",
   "dependencies": {

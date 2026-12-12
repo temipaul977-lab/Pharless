@@ -1,0 +1,199 @@
+{
+  "sponsor": "0xfa219F1493D5ee63cEbC266327E40F0A299D431B",
+  "sender": "0x28a1dEb4596ad7c1de1f8b8a7CC5b8c175Cf4BF8",
+  "block": "34497868",
+  "budgetWei": "18050793200000000",
+  "gasCap": "300000",
+  "results": [
+    {
+      "id": "E1",
+      "what": "gas limit at the cap (300000)",
+      "fields": {
+        "chainId": "688689",
+        "nonce": "0",
+        "maxPriorityFeePerGas": "0",
+        "maxFeePerGas": "1",
+        "gasLimit": "300000",
+        "to": "0x8C8bd92385A2945b1C9Dc3e6E33b4b24E09c0983",
+        "value": "0",
+        "data": "0xa444f5e90000000000000000000000000000000000000000000000000000000000000001",
+        "accessList": [],
+        "payer": "0xfa219F1493D5ee63cEbC266327E40F0A299D431B",
+        "payerData": "0x"
+      },
+      "expect": "Approved",
+      "got": "Approved",
+      "reserveWei": "300000",
+      "pass": true
+    },
+    {
+      "id": "E2",
+      "what": "gas limit one over the cap (300001)",
+      "fields": {
+        "chainId": "688689",
+        "nonce": "0",
+        "maxPriorityFeePerGas": "0",
+        "maxFeePerGas": "1",
+        "gasLimit": "300001",
+        "to": "0x8C8bd92385A2945b1C9Dc3e6E33b4b24E09c0983",
+        "value": "0",
+        "data": "0xa444f5e90000000000000000000000000000000000000000000000000000000000000001",
+        "accessList": [],
+        "payer": "0xfa219F1493D5ee63cEbC266327E40F0A299D431B",
+        "payerData": "0x"
+      },
+      "expect": "GasLimitTooHigh",
+      "got": "GasLimitTooHigh",
+      "reserveWei": "0",
+      "pass": true
+    },
+    {
+      "id": "E3",
+      "what": "reserve exactly equal to the budget (18050793200000000 wei)",
+      "fields": {
+        "chainId": "688689",
+        "nonce": "0",
+        "maxPriorityFeePerGas": "0",
+        "maxFeePerGas": "18050793200000000",
+        "gasLimit": "1",
+        "to": "0x8C8bd92385A2945b1C9Dc3e6E33b4b24E09c0983",
+        "value": "0",
+        "data": "0xa444f5e90000000000000000000000000000000000000000000000000000000000000001",
+        "accessList": [],
+        "payer": "0xfa219F1493D5ee63cEbC266327E40F0A299D431B",
+        "payerData": "0x"
+      },
+      "expect": "Approved",
+      "got": "Approved",
+      "reserveWei": "18050793200000000",
+      "pass": true
+    },
+    {
+      "id": "E4",
+      "what": "reserve one wei above the budget",
+      "fields": {
+        "chainId": "688689",
+        "nonce": "0",
+        "maxPriorityFeePerGas": "0",
+        "maxFeePerGas": "18050793200000001",
+        "gasLimit": "1",
+        "to": "0x8C8bd92385A2945b1C9Dc3e6E33b4b24E09c0983",
+        "value": "0",
+        "data": "0xa444f5e90000000000000000000000000000000000000000000000000000000000000001",
+        "accessList": [],
+        "payer": "0xfa219F1493D5ee63cEbC266327E40F0A299D431B",
+        "payerData": "0x"
+      },
+      "expect": "InsufficientBudget",
+      "got": "InsufficientBudget",
+      "reserveWei": "18050793200000001",
+      "pass": true
+    },
+    {
+      "id": "E5",
+      "what": "a different target contract",
+      "fields": {
+        "chainId": "688689",
+        "nonce": "0",
+        "maxPriorityFeePerGas": "0",
+        "maxFeePerGas": "1000000000",
+        "gasLimit": "40000",
+        "to": "0x0873E89858D3B08da1B7Bd63a8846a12FfdB1356",
+        "value": "0",
+        "data": "0xa444f5e90000000000000000000000000000000000000000000000000000000000000001",
+        "accessList": [],
+        "payer": "0xfa219F1493D5ee63cEbC266327E40F0A299D431B",
+        "payerData": "0x"
+      },
+      "expect": "WrongTarget",
+      "got": "WrongTarget",
+      "reserveWei": "0",
+      "pass": true
+    },
+    {
+      "id": "E6",
+      "what": "a different function (ping instead of run)",
+      "fields": {
+        "chainId": "688689",
+        "nonce": "0",
+        "maxPriorityFeePerGas": "0",
+        "maxFeePerGas": "1000000000",
+        "gasLimit": "40000",
+        "to": "0x8C8bd92385A2945b1C9Dc3e6E33b4b24E09c0983",
+        "value": "0",
+        "data": "0x5c36b186",
+        "accessList": [],
+        "payer": "0xfa219F1493D5ee63cEbC266327E40F0A299D431B",
+        "payerData": "0x"
+      },
+      "expect": "WrongSelector",
+      "got": "WrongSelector",
+      "reserveWei": "0",
+      "pass": true
+    },
+    {
+      "id": "E7",
+      "what": "sending 1 wei of value",
+      "fields": {
+        "chainId": "688689",
+        "nonce": "0",
+        "maxPriorityFeePerGas": "0",
+        "maxFeePerGas": "1000000000",
+        "gasLimit": "40000",
+        "to": "0x8C8bd92385A2945b1C9Dc3e6E33b4b24E09c0983",
+        "value": "1",
+        "data": "0xa444f5e90000000000000000000000000000000000000000000000000000000000000001",
+        "accessList": [],
+        "payer": "0xfa219F1493D5ee63cEbC266327E40F0A299D431B",
+        "payerData": "0x"
+      },
+      "expect": "NonZeroValue",
+      "got": "NonZeroValue",
+      "reserveWei": "0",
+      "pass": true
+    },
+    {
+      "id": "E8",
+      "what": "the wrong chain ID",
+      "fields": {
+        "chainId": "1",
+        "nonce": "0",
+        "maxPriorityFeePerGas": "0",
+        "maxFeePerGas": "1000000000",
+        "gasLimit": "40000",
+        "to": "0x8C8bd92385A2945b1C9Dc3e6E33b4b24E09c0983",
+        "value": "0",
+        "data": "0xa444f5e90000000000000000000000000000000000000000000000000000000000000001",
+        "accessList": [],
+        "payer": "0xfa219F1493D5ee63cEbC266327E40F0A299D431B",
+        "payerData": "0x"
+      },
+      "expect": "WrongChain",
+      "got": "WrongChain",
+      "reserveWei": "0",
+      "pass": true
+    },
+    {
+      "id": "E9",
+      "what": "an address with no budget",
+      "fields": {
+        "chainId": "688689",
+        "nonce": "0",
+        "maxPriorityFeePerGas": "0",
+        "maxFeePerGas": "1000000000",
+        "gasLimit": "40000",
+        "to": "0x8C8bd92385A2945b1C9Dc3e6E33b4b24E09c0983",
+        "value": "0",
+        "data": "0xa444f5e90000000000000000000000000000000000000000000000000000000000000001",
+        "accessList": [],
+        "payer": "0xfa219F1493D5ee63cEbC266327E40F0A299D431B",
+        "payerData": "0x"
+      },
+      "who": "0x000000000000000000000000000000000000dEaD",
+      "expect": "InsufficientBudget",
+      "got": "InsufficientBudget",
+      "reserveWei": "40000000000000",
+      "pass": true
+    }
+  ]
+}
