@@ -1,6 +1,5 @@
 import {
   createPublicClient,
-  encodeFunctionData,
   http,
   type Address,
   type Hex,
@@ -124,20 +123,14 @@ export async function simulateCall(c: PublicClient, from: Address, to: Address, 
   }
 }
 
-/** Gas the payer's willPay frame adds to the transaction (it runs inside the same gas limit). */
-export async function estimateAuthOverhead(c: PublicClient, f: SponsoredTxFields, sender: Address): Promise<bigint> {
-  const data = encodeFunctionData({ abi: sponsorAbi, functionName: "willPay", args: [paymentContext(f, sender)] });
-  try {
-    const total = await c.estimateGas({ account: sender, to: f.payer, data });
-    const extra = total - 21_000n - calldataGas(data);
-    return extra > 0n ? extra : 0n;
-  } catch {
-    return FALLBACK_AUTH_OVERHEAD;
-  }
-}
-
-/** Observed on Atlantic: run(1) estimates 29,022 gas alone and uses 34,266 when sponsored. */
-export const FALLBACK_AUTH_OVERHEAD = 8_000n;
+/**
+ * Gas the payer's willPay frame adds inside a sponsored transaction. Measured on Atlantic:
+ * ReferenceApp.run(1) estimates 29,022 gas as a plain call and uses 34,266 when sponsored by
+ * ChallengeSponsor (5,244 more). Estimating willPay as a separate call overstates this about
+ * 4.5x (it re-charges intrinsic and cold-access costs), so we start from a measured default and
+ * learn the real figure from each receipt (see GaslessAgent).
+ */
+export const DEFAULT_AUTH_OVERHEAD = 6_000n;
 
 export function calldataGas(data: Hex): bigint {
   let g = 0n;
