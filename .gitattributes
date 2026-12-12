@@ -1,0 +1,3 @@
+# Generated files: keep them byte-for-byte, so a rebuild on Windows never shows them as changed.
+site/app.js -text
+site/proof.json -text
