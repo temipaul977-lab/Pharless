@@ -229,7 +229,24 @@ export class GaslessAgent {
     };
   }
 
-  async send(label: string, call: Call, opts: { selfPay?: boolean; dryRun?: boolean } = {}): Promise<SendResult> {
+  /**
+   * Sends run one at a time. Two requests that arrive together (an assistant firing tool calls
+   * in parallel) would otherwise both read the same session total and the same nonce, both pass
+   * the checks, and race for the last slot. Queued, the second one sees the first one's spend
+   * and is refused before signing.
+   */
+  private queue: Promise<unknown> = Promise.resolve();
+  /** How many sends are waiting or running right now (for tests and status). */
+  inFlight = 0;
+
+  send(label: string, call: Call, opts: { selfPay?: boolean; dryRun?: boolean } = {}): Promise<SendResult> {
+    this.inFlight++;
+    const run = this.queue.then(() => this.sendNow(label, call, opts));
+    this.queue = run.catch(() => undefined);
+    return run.finally(() => this.inFlight--);
+  }
+
+  private async sendNow(label: string, call: Call, opts: { selfPay?: boolean; dryRun?: boolean }): Promise<SendResult> {
     const p = await this.prepare(label, call, { wantsSelfPay: opts.selfPay });
     const base = { sessionReservedWei: this.sessionReservedWei, sessionCapWei: this.policy.sessionCapWei };
     if (!p.verdict.go) {

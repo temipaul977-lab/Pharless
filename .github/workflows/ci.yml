@@ -30,3 +30,7 @@ jobs:
         if: matrix.node == 22
         continue-on-error: true # the public RPC can rate-limit shared CI runners
         run: npm run reproduce
+      - name: Wider keyless re-check of every recorded transaction
+        if: matrix.node == 22
+        continue-on-error: true # the public RPC can rate-limit shared CI runners
+        run: npm run recheck
