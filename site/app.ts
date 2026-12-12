@@ -35,7 +35,8 @@ let busy = false;
 function freshWorld() {
   chain = new FakeAtlantic();
   for (const l of ["A", "B", "C"] as const) chain.fund(addr(l), PHRS / 10n);
-  chain.grant(addr("A"), PHRS / 100n);
+  // The challenge's budgets: A 0.02 PHRS for experiments, B 0.01 PHRS for the control, C none.
+  chain.grant(addr("A"), PHRS / 50n);
   chain.grant(addr("B"), PHRS / 100n);
   agent = new GaslessAgent({
     client: chain.client(),
@@ -120,7 +121,8 @@ async function resetDemo() {
   freshWorld();
   chat.replaceChildren();
   say("user", "Check my Pharos account A.");
-  say("bot", (await agent.status("A")).summary + ` Sponsor budget left: 0.01 PHRS. Session limit you set: ${formatPhrs(CAP)}.`, "gasless_status");
+  const st = await agent.status("A");
+  say("bot", `Demo account A (simulated, ${short(st.address)}) is ready to run gasless. Sponsor budget left: ${st.sponsorBudgetLeft}. Session limit you set: ${formatPhrs(CAP)}.`, "gasless_status");
   meters();
 }
 

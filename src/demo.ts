@@ -18,7 +18,7 @@ const addr = (l: keyof typeof KEYS) => privateKeyToAccount(KEYS[l]).address;
 
 const chain = new FakeAtlantic();
 for (const l of ["A", "B", "C"] as const) chain.fund(addr(l), PHRS / 10n);
-chain.grant(addr("A"), PHRS / 100n);
+chain.grant(addr("A"), PHRS / 50n); // the challenge gives A 0.02 and B 0.01
 chain.grant(addr("B"), PHRS / 100n);
 
 const agent = new GaslessAgent({
