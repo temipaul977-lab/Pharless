@@ -1,3 +1,5 @@
+<p align="center"><img src="site/logo.svg" width="120" alt="Pharless logo: a lighthouse inside a fuel drop"></p>
+
 # Pharless
 
 **Gasless Pharos transactions for AI agents, with the safety rules in code instead of in the prompt.**
