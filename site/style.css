@@ -208,3 +208,10 @@ td a{color:inherit;font-family:"JetBrains Mono",monospace;font-weight:400;font-s
 .session-figs b{display:block;font-size:clamp(30px,3.4vw,42px);line-height:1;font-weight:800;color:#ffb347}
 .session-figs span{display:block;margin-top:8px;font-size:14px;line-height:1.4;color:#d6dde6}
 .session a{color:inherit}
+
+/* The whole lighthouse, island included, fits the first screen on any laptop: the picture is
+   exactly one screen tall and stays in view while the text beside it scrolls. */
+@media(min-width:861px){
+  .hero{align-items:start}
+  .hero-art{position:sticky;top:var(--navh,64px);height:calc(100svh - var(--navh,64px));min-height:420px}
+}
