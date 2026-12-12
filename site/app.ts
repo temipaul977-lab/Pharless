@@ -236,6 +236,79 @@ const navObserver = new ResizeObserver(() => {
 });
 navObserver.observe(nav);
 
+/* ---------- Hero: the lighthouse beam follows the pointer ---------- */
+
+const art = $("heroArt");
+const beam = document.getElementById("beam") as unknown as SVGGElement;
+const svg = art.querySelector("svg")!;
+const hint = document.createElement("p");
+hint.className = "hint";
+hint.textContent = matchMedia("(hover: hover)").matches ? "Move your mouse to steer the light" : "Touch to steer the light";
+art.append(hint);
+let idle: ReturnType<typeof setTimeout> | undefined;
+function steer(e: PointerEvent) {
+  const pt = svg.createSVGPoint();
+  pt.x = e.clientX;
+  pt.y = e.clientY;
+  const p = pt.matrixTransform(svg.getScreenCTM()!.inverse());
+  // The beam points left from the lantern at (430,170); turn it toward the pointer, within a sensible range.
+  const deg = (Math.atan2(170 - p.y, 430 - p.x) * 180) / Math.PI;
+  const turn = Math.max(-40, Math.min(40, deg - 0.7));
+  art.classList.add("follow");
+  beam.style.transform = `rotate(${turn}deg)`;
+  clearTimeout(idle);
+  idle = setTimeout(release, 2500);
+}
+function release() {
+  art.classList.remove("follow");
+  beam.style.transform = "";
+}
+art.addEventListener("pointermove", steer);
+art.addEventListener("pointerdown", steer);
+art.addEventListener("pointerleave", release);
+
+/* ---------- Hero ticker: what Pharless does, one line at a time ---------- */
+
+const lines = [
+  "The sponsor pays the gas.",
+  "Your address stays the sender.",
+  "Failed calls stopped before signing.",
+  "Wrong contracts refused.",
+  "Budget guarded by 7 rules in code.",
+  "Proved live on Pharos Atlantic.",
+];
+const tick = $("tick");
+let li = 0;
+if (!reduced)
+  setInterval(() => {
+    tick.classList.add("out");
+    setTimeout(() => {
+      li = (li + 1) % lines.length;
+      tick.textContent = lines[li];
+      tick.classList.remove("out");
+    }, 350);
+  }, 2600);
+
+/* ---------- Sections rise into view as you scroll ---------- */
+
+if (!reduced && "IntersectionObserver" in window) {
+  const io = new IntersectionObserver(
+    (entries) => {
+      for (const en of entries)
+        if (en.isIntersecting) {
+          en.target.classList.add("in");
+          io.unobserve(en.target);
+        }
+    },
+    { rootMargin: "0px 0px -8% 0px" },
+  );
+  for (const el of document.querySelectorAll<HTMLElement>("main > section:not(.hero) > *")) {
+    if (el.getBoundingClientRect().top < innerHeight) continue; // already on screen: leave it
+    el.classList.add("reveal");
+    io.observe(el);
+  }
+}
+
 /* ---------- Copy buttons on install commands ---------- */
 
 for (const pre of document.querySelectorAll<HTMLPreElement>(".cmds pre")) {
