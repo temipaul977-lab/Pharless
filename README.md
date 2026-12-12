@@ -59,6 +59,8 @@ The same operations are available from the command line: `npm run cli -- help`.
 
 3. Restart Claude Desktop and ask: *"Check my Pharos gasless status for account A, then do 3 actions."*
 
+**Claude Code** (CLI or the desktop app's Code tab): open this folder and approve the `gasless` server from the repo's `.mcp.json` when asked.
+
 ## Boundary verification
 
 `npm run verify` (dry run) and `npm run verify -- --broadcast` (on Atlantic) run the challenge's boundary cases with accounts A, B and C. Each case records what the safety rules would have decided, then sends it with the rules bypassed to prove on-chain what they prevent:
