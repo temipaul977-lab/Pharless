@@ -22,6 +22,8 @@ Built for **Build Gasless on Pharos**, Track 3 (minimal gasless app or agent loo
 
 ## Judge in 60 seconds
 
+**Website: https://temipaul977-lab.github.io/gaslessmcp/** (try the agent in your browser, check who paid for any Atlantic transaction, see the live proof).
+
 No wallet, no keys, no account needed. Node 20 or newer.
 
 ```bash
@@ -115,6 +117,7 @@ The run writes `evidence/verify-<time>.json`, which anyone can re-check with `np
 | Agent loop and fee attribution, offline | Done. Simulated Atlantic in tests and `npm run demo` |
 | Exact-edge checks against the live sponsor | Done. 9 of 9 at a pinned block ([evidence/edges.json](evidence/edges.json)) |
 | CI and secret scan | Done. Node 20, 22 and 24 |
+| Website | Live at https://temipaul977-lab.github.io/gaslessmcp/, deployed from `site/` on every push |
 | One-line install and agent skill file | Done |
 | Fee attribution (`explain`) | Done. Checked against live Atlantic transactions |
 | MCP server and CLI | Done |
