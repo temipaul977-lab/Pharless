@@ -8,7 +8,7 @@ async function connect() {
     new StdioClientTransport({
       command: process.execPath,
       args: ["--import", "tsx", "src/server.ts"],
-      env: { ...process.env, PRIVATE_KEY_A: "0x" + "11".repeat(32), PRIVATE_KEY_B: "", PRIVATE_KEY_C: "" } as Record<string, string>,
+      env: { ...process.env, PRIVATE_KEY_A: "0x" + "11".repeat(32), PRIVATE_KEY_B: "", PRIVATE_KEY_C: "", ADDRESS_B: "0xc6066c521cF7bDDceC884a8CF206911E207F0793" } as Record<string, string>,
     }),
   );
   return client;
@@ -30,6 +30,11 @@ describe("MCP server", () => {
       const body = (r.content as { text: string }[])[0].text;
       expect(body).toContain("0x19E7E376E7C213B7E7e7e46cc70A5dD086DAff2A"); // address of key 0x11..11
       expect(body).not.toContain("11".repeat(32));
+      const accounts = JSON.parse(body).accounts;
+      expect(accounts).toEqual([
+        { label: "A", address: "0x19E7E376E7C213B7E7e7e46cc70A5dD086DAff2A", canSend: true },
+        { label: "B", address: "0xc6066c521cF7bDDceC884a8CF206911E207F0793", canSend: false },
+      ]);
     } finally {
       await client.close();
     }

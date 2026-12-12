@@ -98,8 +98,20 @@ export class GaslessAgent {
     } else this.evidenceFile = null;
   }
 
-  accounts(): { label: string; address: Address }[] {
-    return [...this.keys.entries()].map(([label, k]) => ({ label, address: privateKeyToAccount(k).address }));
+  /** Labelled accounts: from keys, or from ADDRESS_A/B/C in .env for watch-only use (no key yet). */
+  accounts(): { label: string; address: Address; canSend: boolean }[] {
+    const out = new Map<string, { label: string; address: Address; canSend: boolean }>();
+    for (const l of ["A", "B", "C"]) {
+      const a = process.env[`ADDRESS_${l}`]?.trim();
+      if (a && /^0x[0-9a-fA-F]{40}$/.test(a)) out.set(l, { label: l, address: getAddress(a), canSend: false });
+    }
+    for (const [label, k] of this.keys) out.set(label, { label, address: privateKeyToAccount(k).address, canSend: true });
+    return [...out.values()].sort((x, y) => x.label.localeCompare(y.label));
+  }
+
+  /** The label of a known address, if any. */
+  labelOf(address: Address): string | null {
+    return this.accounts().find((a) => a.address.toLowerCase() === address.toLowerCase())?.label ?? null;
   }
 
   private key(label: string): Hex {
@@ -111,6 +123,8 @@ export class GaslessAgent {
   /** A label (A, B, C) with a key in .env, or any 0x address for read-only checks. */
   address(labelOrAddress: string): Address {
     if (/^0x[0-9a-fA-F]{40}$/.test(labelOrAddress)) return getAddress(labelOrAddress);
+    const known = this.accounts().find((a) => a.label === labelOrAddress.toUpperCase());
+    if (known) return known.address;
     return privateKeyToAccount(this.key(labelOrAddress)).address;
   }
 
@@ -126,7 +140,8 @@ export class GaslessAgent {
       getBaseFee(this.client),
     ]);
     const ready = state.activated && sponsor.remainingWei > 0n && sponsor.paused !== true;
-    const name = /^0x/.test(label) ? label : `Account ${label.toUpperCase()}`;
+    const known = this.labelOf(address);
+    const name = known ? `Account ${known} (${address})` : address;
     const why = !state.activated
       ? "not activated yet: send it a little PHRS once"
       : sponsor.remainingWei === 0n
@@ -135,8 +150,9 @@ export class GaslessAgent {
           ? "the sponsor is paused"
           : "ready to run gasless";
     return {
-      account: /^0x/.test(label) ? null : label.toUpperCase(),
+      account: this.labelOf(address),
       address,
+      canSend: this.keys.has(this.labelOf(address) ?? ""),
       activated: state.activated,
       balance: formatPhrs(state.balanceWei),
       sponsorBudgetLeft: formatPhrs(sponsor.remainingWei),
