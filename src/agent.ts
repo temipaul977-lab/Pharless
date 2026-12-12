@@ -15,7 +15,7 @@ import {
   type PublicClient,
 } from "viem";
 import { privateKeyToAccount } from "viem/accounts";
-import { ATLANTIC, atlantic, loadPolicy, privateKeyFor, rpcUrl, txUrl, type Policy } from "./config.js";
+import { ATLANTIC, ROOT, atlantic, loadPolicy, privateKeyFor, rpcUrl, txUrl, type Policy } from "./config.js";
 import {
   DEFAULT_AUTH_OVERHEAD,
   getAccountState,
@@ -91,7 +91,7 @@ export class GaslessAgent {
         if (k) this.keys.set(l, k);
       }
     }
-    const dir = opts.evidenceDir === undefined ? "evidence" : opts.evidenceDir;
+    const dir = opts.evidenceDir === undefined ? join(ROOT, "evidence") : opts.evidenceDir;
     if (dir) {
       mkdirSync(dir, { recursive: true });
       this.evidenceFile = join(dir, `session-${new Date().toISOString().replace(/[:.]/g, "-")}.jsonl`);

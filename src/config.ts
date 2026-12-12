@@ -1,7 +1,11 @@
 import { defineChain, getAddress, type Address, type Hex } from "viem";
 import { config as loadEnv } from "dotenv";
+import { dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 
-loadEnv({ quiet: true });
+/** The repository root, so the MCP server finds .env and evidence/ whatever folder it starts in. */
+export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+loadEnv({ path: resolve(ROOT, ".env"), quiet: true });
 
 /** Pharos Atlantic testnet, as published in docs.pharos.xyz and the challenge guide. */
 export const ATLANTIC = {
