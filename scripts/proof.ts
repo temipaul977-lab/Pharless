@@ -120,7 +120,7 @@ ${session ? `6. **Parallel tool calls race for the same slot.** Assistants can f
 
 ## What makes this a reusable deliverable
 
-- \`npx -y github:temipaul977-lab/pharless mcp\`: an MCP server with five tools (\`gasless_accounts\`, \`gasless_status\`, \`gasless_plan\`, \`gasless_send\`, \`gasless_explain\`) that any assistant can use.
+- \`npx -y github:temipaul977-lab/Pharless mcp\`: an MCP server with five tools (\`gasless_accounts\`, \`gasless_status\`, \`gasless_plan\`, \`gasless_send\`, \`gasless_explain\`) that any assistant can use.
 - An agent skill file ([\`skills/pharless/SKILL.md\`](skills/pharless/SKILL.md)), a CLI twin of every tool, and a website with an in-browser demo and a live "Who paid?" explainer (\`npm run site:open\`).
 - Own \`0x53\` encoder (matches the proposal's test vector byte for byte), guard, fee attribution, agent loop and chain simulator. 85 offline tests, CI on Node 20, 22 and 24. \`npm run recheck\` re-checks every recorded transaction against the accounting rules, keyless.
 

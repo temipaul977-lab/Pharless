@@ -5,7 +5,7 @@
 You need Node.js 20 or newer and Git.
 
 ```bash
-git clone https://github.com/temipaul977-lab/pharless
+git clone https://github.com/temipaul977-lab/Pharless
 cd pharless
 npm ci
 npm test
@@ -47,7 +47,7 @@ npm run cli -- send A --run 1 --broadcast  # sends one sponsored action
 
 ## 5. Connect an AI assistant
 
-Claude Desktop: Settings → Developer → Edit Config, then add the block that `npx -y github:temipaul977-lab/pharless config` prints, with the full path to your `.env` in `GASLESS_ENV_FILE`. On Windows use forward slashes, for example `C:/Users/you/gasless/.env`. Restart Claude Desktop.
+Claude Desktop: Settings → Developer → Edit Config, then add the block that `npx -y github:temipaul977-lab/Pharless config` prints, with the full path to your `.env` in `GASLESS_ENV_FILE`. On Windows use forward slashes, for example `C:/Users/you/gasless/.env`. Restart Claude Desktop.
 
 From a clone instead of npx: use `"command": "node"` and `"args": ["/full/path/to/pharless/bin/pharless.mjs", "mcp"]`. The `.env` in the clone is found automatically.
 

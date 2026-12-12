@@ -26,12 +26,12 @@ Built for **Build Gasless on Pharos**, Track 3 (minimal gasless app or agent loo
 
 ## Judge in 60 seconds
 
-**Website: https://temipaul977-lab.github.io/pharless/** (try the agent in your browser, check who paid for any Atlantic transaction, see the live proof).
+**Website: https://temipaul977-lab.github.io/Pharless/** (try the agent in your browser, check who paid for any Atlantic transaction, see the live proof).
 
 No wallet, no keys, no account needed. Node 20 or newer.
 
 ```bash
-npx -y github:temipaul977-lab/pharless demo   # the whole agent story, offline, in about 5 seconds
+npx -y github:temipaul977-lab/Pharless demo   # the whole agent story, offline, in about 5 seconds
 ```
 
 Or from a clone:
@@ -79,14 +79,14 @@ The same operations are available from the command line: `npm run cli -- help`.
 ## Use it from Claude Desktop, Cursor or any MCP client
 
 1. Make a folder for your settings, copy [`.env.example`](.env.example) into it as `.env`, and fill in testnet keys (see [docs/SETUP.md](docs/SETUP.md)).
-2. Run `npx -y github:temipaul977-lab/pharless config` and paste what it prints into your client's MCP config (Claude Desktop: Settings → Developer → Edit Config). Put the full path to your `.env` in `GASLESS_ENV_FILE`:
+2. Run `npx -y github:temipaul977-lab/Pharless config` and paste what it prints into your client's MCP config (Claude Desktop: Settings → Developer → Edit Config). Put the full path to your `.env` in `GASLESS_ENV_FILE`:
 
 ```json
 {
   "mcpServers": {
     "pharless": {
       "command": "npx",
-      "args": ["-y", "github:temipaul977-lab/pharless", "mcp"],
+      "args": ["-y", "github:temipaul977-lab/Pharless", "mcp"],
       "env": { "GASLESS_ENV_FILE": "/full/path/to/.env" }
     }
   }
@@ -124,7 +124,7 @@ The run writes `evidence/verify-<time>.json`, which anyone can re-check with `np
 | Agent loop and fee attribution, offline | Done. Simulated Atlantic in tests and `npm run demo` |
 | Exact-edge checks against the live sponsor | Done. 9 of 9 at a pinned block ([evidence/edges.json](evidence/edges.json)) |
 | CI and secret scan | Done. Node 20, 22 and 24 |
-| Website | Live at https://temipaul977-lab.github.io/pharless/, deployed from `site/` on every push |
+| Website | Live at https://temipaul977-lab.github.io/Pharless/, deployed from `site/` on every push |
 | One-line install and agent skill file | Done |
 | Fee attribution (`explain`) | Done. Checked against live Atlantic transactions |
 | MCP server and CLI | Done |
