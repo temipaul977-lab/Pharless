@@ -41,5 +41,8 @@
     "skills",
     "evidence/reference-observations.json",
     ".env.example"
-  ]
+  ],
+  "allowScripts": {
+    "esbuild": false
+  }
 }
