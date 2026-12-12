@@ -10,6 +10,7 @@ import {
   encodeFunctionData,
   getAddress,
   http,
+  verifyMessage,
   type Address,
   type Hex,
   type PublicClient,
@@ -267,6 +268,17 @@ export class GaslessAgent {
       sessionCapWei: this.policy.sessionCapWei,
       message: `Sent. ${attribution.summary} ${txUrl(hash)}`,
     };
+  }
+
+  /**
+   * Signs a plain-text message (EIP-191 personal_sign) with a local key, e.g. the BYO wallet
+   * registration message. Returns only the address and signature, and checks the signature.
+   */
+  async signMessage(label: string, message: string) {
+    const account = privateKeyToAccount(this.key(label));
+    const signature = await account.signMessage({ message });
+    const verified = await verifyMessage({ address: account.address, message, signature });
+    return { address: account.address, message, signature, verified };
   }
 
   explain(hash: Hex) {

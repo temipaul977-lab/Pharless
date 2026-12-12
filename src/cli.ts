@@ -13,6 +13,7 @@ const HELP = `gaslessmcp: gasless Pharos actions with safety rules
   npm run cli -- send A --run 1 [--broadcast]  ReferenceApp.run(1), sponsored
   npm run cli -- send A --to 0x.. --data 0x.. [--broadcast] [--self-pay]
   npm run cli -- explain 0xTXHASH              who paid, and why
+  npm run cli -- sign "Pharos Step 2: Team" A B   sign a message with local keys (for BYO registration)
 
 Sends are dry runs until --broadcast is given.`;
 
@@ -33,6 +34,16 @@ async function main() {
       return out(await agent.status(args[0] ?? "A"));
     case "plan":
       return out(await agent.plan(args[0] ?? "A"));
+    case "sign": {
+      const [message, ...labels] = args;
+      if (!message || labels.length === 0) throw new Error('sign needs a message and labels, e.g. sign "Pharos Step 2: Team" A B');
+      const out_: { account: string; address: string; message: string; signature: string; verified: boolean }[] = [];
+      for (const l of labels) {
+        const s = await agent.signMessage(l, message);
+        out_.push({ account: l.toUpperCase(), ...s });
+      }
+      return out(out_);
+    }
     case "explain":
       if (!args[0]) throw new Error("explain needs a transaction hash");
       return out(await agent.explain(args[0] as Hex));

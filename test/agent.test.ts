@@ -147,3 +147,14 @@ describe("fee attribution (offline)", () => {
     expect(chain.budget(ADDR.A)).toBe(BUDGET);
   });
 });
+
+describe("message signing (BYO registration)", () => {
+  it("signs with the local key, returns no key, and the signature verifies", async () => {
+    const { verifyMessage } = await import("viem");
+    const r = await agent().signMessage("A", "Pharos Step 2: Test Team");
+    expect(r.address).toBe(ADDR.A);
+    expect(r.verified).toBe(true);
+    expect(await verifyMessage({ address: ADDR.A, message: "Pharos Step 2: Test Team", signature: r.signature })).toBe(true);
+    expect(JSON.stringify(r)).not.toContain(KEYS.A.slice(2));
+  });
+});
