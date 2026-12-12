@@ -1,7 +1,7 @@
 {
   "name": "gaslessmcp",
   "version": "1.0.0",
-  "description": "Gasless Pharos transactions for AI agents (MCP)",
+  "description": "Pharless: gasless Pharos transactions for AI agents (MCP)",
   "scripts": {
     "test": "vitest run",
     "typecheck": "tsc --noEmit",

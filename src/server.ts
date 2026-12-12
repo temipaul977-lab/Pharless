@@ -14,7 +14,7 @@ import { formatPhrs } from "./explain.js";
 const agent = new GaslessAgent();
 
 const server = new McpServer(
-  { name: "gaslessmcp", version: "0.1.0" },
+  { name: "pharless", version: "0.1.0" },
   {
     instructions:
       "Gasless actions on Pharos Atlantic testnet. A sponsor contract pays gas; the user's accounts are labelled A, B, C. " +

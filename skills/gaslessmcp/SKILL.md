@@ -1,11 +1,11 @@
 ---
 name: gaslessmcp
-description: Send gasless (sponsored) transactions on Pharos Atlantic testnet through the GaslessMCP tools, safely and within the user's limits. Use when the user asks to run, send or check a sponsored or gasless action on Pharos, or asks who paid for a Pharos transaction.
+description: Send gasless (sponsored) transactions on Pharos Atlantic testnet through the Pharless tools, safely and within the user's limits. Use when the user asks to run, send or check a sponsored or gasless action on Pharos, or asks who paid for a Pharos transaction.
 ---
 
-# Gasless actions on Pharos with GaslessMCP
+# Gasless actions on Pharos with Pharless
 
-GaslessMCP gives you five tools. They sign with keys that stay in the user's local `.env`; you never see a key and must never ask for one.
+Pharless gives you five tools. They sign with keys that stay in the user's local `.env`; you never see a key and must never ask for one.
 
 | Tool | Use it to |
 |---|---|

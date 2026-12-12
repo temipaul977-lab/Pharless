@@ -1,8 +1,10 @@
-# GaslessMCP
+# Pharless
 
 **Gasless Pharos transactions for AI agents, with the safety rules in code instead of in the prompt.**
 
-GaslessMCP is an [MCP](https://modelcontextprotocol.io) server. Plug it into Claude Desktop, Claude Code, Cursor or any MCP client, and the assistant can run actions on Pharos Atlantic as native sponsored transactions (type `0x53`): a sponsor contract pays the gas, and the user's own address stays `msg.sender`.
+Pharless (package `gaslessmcp`) is an [MCP](https://modelcontextprotocol.io) server: plug it into an AI assistant and it can act on Pharos without the user paying gas, within limits the user sets.
+
+Pharless is an [MCP](https://modelcontextprotocol.io) server. Plug it into Claude Desktop, Claude Code, Cursor or any MCP client, and the assistant can run actions on Pharos Atlantic as native sponsored transactions (type `0x53`): a sponsor contract pays the gas, and the user's own address stays `msg.sender`.
 
 Pharos's [sponsored-transaction proposal](https://github.com/PharosNetwork/pharos-proposal/blob/main/proposals/sponsored_transaction.md) names AI agents as the motivating case. An agent with sponsorship can also waste a sponsor's budget in seconds, so every send goes through seven rules that the agent cannot switch off:
 

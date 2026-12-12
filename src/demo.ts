@@ -1,5 +1,5 @@
 /**
- * `npm run demo`: the whole GaslessMCP story in about five seconds, with no wallet, no keys and no
+ * `npm run demo`: the whole Pharless story in about five seconds, with no wallet, no keys and no
  * network. It runs the real agent (the same code the MCP tools call) against the simulated Atlantic
  * in src/simulator.ts, which follows the challenge's documented ChallengeSponsor rules and the gas
  * figures measured on the live testnet. For the live proof, see `npm run reproduce` and `npm run verify`.
@@ -36,7 +36,7 @@ const agent = new GaslessAgent({
 const step = (n: number, title: string) => console.log(`\n${n}. ${title}`);
 const say = (s: string) => console.log(`   ${s}`);
 
-console.log("GaslessMCP demo (simulated Atlantic, no keys, no network)");
+console.log("Pharless demo (simulated Atlantic, no keys, no network)");
 console.log("A and B have sponsor budget. C is an outsider with none.");
 
 step(1, 'Agent asks: "is account A ready?"  (gasless_status)');
