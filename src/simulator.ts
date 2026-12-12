@@ -1,5 +1,5 @@
 /**
- * A small in-memory Atlantic for offline tests. It speaks JSON-RPC to viem and models exactly the
+ * A small in-memory Atlantic for offline tests and `npm run demo`. It speaks JSON-RPC to viem and models exactly the
  * behaviour the challenge documents for ChallengeSponsor + ReferenceApp on Atlantic v0.19:
  *  - willPay approves one call to ReferenceApp.run, zero value, gasLimit <= cap, and reserves
  *    gasLimit x maxFeePerGas from the sender's budget (QuotaReserved log);
@@ -21,9 +21,9 @@ import {
   type Hex,
   type PublicClient,
 } from "viem";
-import { ATLANTIC, atlantic } from "../src/config.js";
-import { referenceAppAbi, sponsorAbi, DECISIONS } from "../src/sponsor.js";
-import { decodeSponsoredTx } from "../src/tx0x53.js";
+import { ATLANTIC, atlantic } from "./config.js";
+import { referenceAppAbi, sponsorAbi, DECISIONS } from "./sponsor.js";
+import { decodeSponsoredTx } from "./tx0x53.js";
 
 const SPONSOR = ATLANTIC.contracts.challengeSponsor.toLowerCase();
 const APP = ATLANTIC.contracts.referenceApp.toLowerCase();

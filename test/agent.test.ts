@@ -1,5 +1,5 @@
 /**
- * The whole agent loop and the fee explainer, run offline against FakeAtlantic (test/fakeChain.ts).
+ * The whole agent loop and the fee explainer, run offline against FakeAtlantic (src/simulator.ts).
  * No network, no keys from .env: the keys below are throwaway test values.
  */
 import { beforeEach, describe, expect, it } from "vitest";
@@ -7,7 +7,7 @@ import { privateKeyToAccount } from "viem/accounts";
 import type { Hex } from "viem";
 import { GaslessAgent, referenceRun } from "../src/agent.js";
 import { ATLANTIC, type Policy } from "../src/config.js";
-import { FakeAtlantic, GAS } from "./fakeChain.js";
+import { FakeAtlantic, GAS } from "../src/simulator.js";
 
 const KEYS = { A: ("0x" + "a1".repeat(32)) as Hex, B: ("0x" + "b2".repeat(32)) as Hex, C: ("0x" + "c3".repeat(32)) as Hex };
 const ADDR = {

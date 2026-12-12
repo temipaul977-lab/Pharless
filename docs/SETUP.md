@@ -47,6 +47,8 @@ npm run cli -- send A --run 1 --broadcast  # sends one sponsored action
 
 ## 5. Connect an AI assistant
 
-Claude Desktop: Settings → Developer → Edit Config, then add the block from the README, with the full path to `src/server.ts`. On Windows use forward slashes, for example `C:/Users/you/gaslessmcp/src/server.ts`. Restart Claude Desktop.
+Claude Desktop: Settings → Developer → Edit Config, then add the block that `npx -y github:temipaul977-lab/gaslessmcp config` prints, with the full path to your `.env` in `GASLESS_ENV_FILE`. On Windows use forward slashes, for example `C:/Users/you/gasless/.env`. Restart Claude Desktop.
 
-Claude Code: `claude mcp add gasless -- npx -y tsx /full/path/to/gaslessmcp/src/server.ts`
+From a clone instead of npx: use `"command": "node"` and `"args": ["/full/path/to/gaslessmcp/bin/gaslessmcp.mjs", "mcp"]`. The `.env` in the clone is found automatically.
+
+Claude Code: `claude mcp add gasless -- node /full/path/to/gaslessmcp/bin/gaslessmcp.mjs mcp`

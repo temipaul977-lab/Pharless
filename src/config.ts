@@ -5,7 +5,11 @@ import { fileURLToPath } from "node:url";
 
 /** The repository root, so the MCP server finds .env and evidence/ whatever folder it starts in. */
 export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-loadEnv({ path: resolve(ROOT, ".env"), quiet: true });
+// Settings come from, in order of priority: the real environment, GASLESS_ENV_FILE (set this when
+// launching through npx), ./.env in the current folder, then .env in the repository root.
+for (const path of [process.env.GASLESS_ENV_FILE, resolve(process.cwd(), ".env"), resolve(ROOT, ".env")]) {
+  if (path) loadEnv({ path, quiet: true });
+}
 
 /** Pharos Atlantic testnet, as published in docs.pharos.xyz and the challenge guide. */
 export const ATLANTIC = {

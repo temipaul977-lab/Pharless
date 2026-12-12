@@ -20,14 +20,40 @@ Each refusal comes back with a plain-English reason and a next step the agent ca
 
 Built for **Build Gasless on Pharos**, Track 3 (minimal gasless app or agent loop). Atlantic testnet, chain ID `688689`.
 
-## Check it in a minute, no keys needed
+## Judge in 60 seconds
+
+No wallet, no keys, no account needed. Node 20 or newer.
+
+```bash
+npx -y github:temipaul977-lab/gaslessmcp demo   # the whole agent story, offline, in about 5 seconds
+```
+
+Or from a clone:
 
 ```bash
 npm ci
-npm test            # offline: 0x53 encoding vs the official test vector, every safety rule, the MCP server
-npm run reproduce   # re-derives recorded outcomes (who paid, quota before/after) from the public chain
+npm run demo        # same story: sponsored send, refusals before signing, outsider declined, session limit
+npm test            # 36 offline tests: 0x53 vs the official vector, every rule, the agent loop, the MCP server
+npm run reproduce   # re-derives who paid and how quota moved, from the public Atlantic chain
+npm run edges       # asks the live sponsor about exact edges: gas cap vs cap+1, budget exact vs +1 wei
 npm run cli -- explain 0x3e3c74016c1b27f8f444fdf3b98b69f4ce605717f7c532dff300ae3a4d862a12
 ```
+
+The demo runs the real agent code against `src/simulator.ts`, an in-memory Atlantic that follows the challenge's documented sponsor rules and the gas figures we measured on the testnet. Everything after `demo` and `test` reads the live chain.
+
+### For reviewers
+
+| What the challenge asks | Where to check it |
+| --- | --- |
+| Practical engineering value | An MCP server any agent can plug into ([tools](#the-tools-the-agent-gets)), seven rules enforced in code ([table](#gaslessmcp)), ~9× more actions per budget from thrifty sizing ([why](docs/FEE_ATTRIBUTION.md#thrifty-sizing)), and an [agent skill file](skills/gaslessmcp/SKILL.md) |
+| Boundary-verification script | [`scripts/verify.ts`](scripts/verify.ts): cases A1–A3 (identity and call isolation), B1–B3 (fee attribution and quota), B control. [Table below](#boundary-verification) |
+| Confirmed receipts for at least 2 boundary cases | `evidence/verify-<time>.json` from the live run, each hash linked to the explorer (see [Status](#status)) |
+| Successful Account B control transaction | The `B-control` entry in the same file, sent through the full safety loop |
+| Exact edges, not just happy paths | [`scripts/edges.ts`](scripts/edges.ts) and [`evidence/edges.json`](evidence/edges.json): nine sponsor checks at one pinned block |
+| Fee attribution that holds up | [`src/explain.ts`](src/explain.ts) and [docs/FEE_ATTRIBUTION.md](docs/FEE_ATTRIBUTION.md): `payer` field, receipt, `QuotaReserved` log, balance and budget at N−1 and N, never the shared vault |
+| Reproducibility | `npm run reproduce` (keyless), pinned lockfile, CI on Node 20/22/24 ([workflow](.github/workflows/ci.yml)) |
+| Not an unchanged starter | Own `0x53` encoder (matches the proposal's vector byte for byte), own guard, attribution, agent loop and simulator |
+| Keys never leak | Keys stay in a local `.env`; `npm run scan` (also in CI) fails on any key or recovery phrase in the repo |
 
 ## The tools the agent gets
 
@@ -41,25 +67,28 @@ npm run cli -- explain 0x3e3c74016c1b27f8f444fdf3b98b69f4ce605717f7c532dff300ae3
 
 The same operations are available from the command line: `npm run cli -- help`.
 
-## Use it from Claude Desktop
+## Use it from Claude Desktop, Cursor or any MCP client
 
-1. `npm ci`, then `cp .env.example .env` and add your test keys (see [docs/SETUP.md](docs/SETUP.md)).
-2. Add this to Claude Desktop's `claude_desktop_config.json` (Settings → Developer → Edit Config), with your own path:
+1. Make a folder for your settings, copy [`.env.example`](.env.example) into it as `.env`, and fill in testnet keys (see [docs/SETUP.md](docs/SETUP.md)).
+2. Run `npx -y github:temipaul977-lab/gaslessmcp config` and paste what it prints into your client's MCP config (Claude Desktop: Settings → Developer → Edit Config). Put the full path to your `.env` in `GASLESS_ENV_FILE`:
 
 ```json
 {
   "mcpServers": {
     "gasless": {
       "command": "npx",
-      "args": ["-y", "tsx", "/full/path/to/gaslessmcp/src/server.ts"]
+      "args": ["-y", "github:temipaul977-lab/gaslessmcp", "mcp"],
+      "env": { "GASLESS_ENV_FILE": "/full/path/to/.env" }
     }
   }
 }
 ```
 
-3. Restart Claude Desktop and ask: *"Check my Pharos gasless status for account A, then do 3 actions."*
+3. Restart the client and ask: *"Check my Pharos gasless status for account A, then do 3 actions."*
 
-**Claude Code** (CLI or the desktop app's Code tab): open this folder and approve the `gasless` server from the repo's `.mcp.json` when asked.
+**Claude Code**: open a clone of this repo and approve the `gasless` server from `.mcp.json` when asked.
+
+**Agent skill**: [`skills/gaslessmcp/SKILL.md`](skills/gaslessmcp/SKILL.md) tells an agent how to use the tools: check status, plan, dry-run, send, and what to do with each refusal. Drop it into any skills folder that reads `SKILL.md`.
 
 ## Boundary verification
 
@@ -83,6 +112,10 @@ The run writes `evidence/verify-<time>.json`, which anyone can re-check with `np
 | --- | --- |
 | `0x53` encoder, sender and EOA-payer signatures | Done. Matches the proposal's test vector byte for byte |
 | Safety rules, thrifty sizing | Done. Offline tests |
+| Agent loop and fee attribution, offline | Done. Simulated Atlantic in tests and `npm run demo` |
+| Exact-edge checks against the live sponsor | Done. 9 of 9 at a pinned block ([evidence/edges.json](evidence/edges.json)) |
+| CI and secret scan | Done. Node 20, 22 and 24 |
+| One-line install and agent skill file | Done |
 | Fee attribution (`explain`) | Done. Checked against live Atlantic transactions |
 | MCP server and CLI | Done |
 | Keyless reproduce | Done, on a public reference set ([evidence/reference-observations.json](evidence/reference-observations.json)) |
@@ -99,13 +132,17 @@ src/explain.ts   who paid each fee, and why
 src/agent.ts     the loop behind every tool
 src/server.ts    MCP server
 src/cli.ts       command line
-scripts/         verify.ts (boundary cases) and reproduce.ts (keyless re-check)
+src/simulator.ts in-memory Atlantic for offline tests and the demo
+src/demo.ts      npm run demo
+bin/             npx entry point (mcp, demo, config, CLI)
+skills/          agent skill file
+scripts/         verify.ts (boundary cases), reproduce.ts (keyless re-check), edges.ts, scan.ts
 evidence/        recorded runs
 docs/            setup guide and fee-attribution write-up
 ```
 
 ## Safety notes
 
-Testnet only. Keys are read from a local `.env` (git-ignored) and never returned to the agent or written to evidence. Use fresh test accounts, never a wallet that holds real funds.
+Testnet only. Keys are read from a local `.env` (git-ignored) and never returned to the agent or written to evidence. Use fresh test accounts, never a wallet that holds real funds. Run `npm run scan` before every commit.
 
 MIT licensed.
