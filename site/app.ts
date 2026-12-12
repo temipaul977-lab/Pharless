@@ -231,7 +231,7 @@ function labelCells() {
 
 const nav = document.querySelector<HTMLElement>(".nav")!;
 const navObserver = new ResizeObserver(() => {
-  document.documentElement.style.scrollPaddingTop = `${nav.offsetHeight + 12}px`;
+  document.documentElement.style.scrollPaddingTop = `${nav.offsetHeight}px`;
   document.documentElement.style.setProperty("--navh", `${nav.offsetHeight}px`);
 });
 navObserver.observe(nav);
