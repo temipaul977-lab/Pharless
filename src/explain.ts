@@ -119,10 +119,14 @@ export async function explainTx(c: PublicClient, hash: Hex): Promise<Attribution
   else if (sponsorApproved) outcome = success ? "SPONSORED" : "SPONSORED_TARGET_REVERTED";
   else outcome = "DECLINED_SENDER_PAID";
 
-  const quotaLine =
+  let quotaLine =
     budgetBeforeWei !== null && budgetAfterWei !== null
       ? ` Sponsor budget: ${fmt(budgetBeforeWei)} -> ${fmt(budgetAfterWei)}.`
       : "";
+  // The budget drops by the reservation (gas limit x max fee), not by the fee: explain the gap.
+  if (quotaReservedWei !== null && quotaReservedWei !== feeWei) {
+    quotaLine += ` The budget drops by ${fmt(quotaReservedWei)}, not the fee: the sponsor reserves gas limit x max fee up front and does not refund the unused part.`;
+  }
   const summaries: Record<Outcome, string> = {
     SPONSORED: `The sponsor paid the ${fmt(feeWei)} fee. The sender paid nothing for gas.${quotaLine}`,
     SPONSORED_TARGET_REVERTED: `The sponsor approved and paid ${fmt(feeWei)}, but the app call failed. That quota is spent anyway.${quotaLine}`,
