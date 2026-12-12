@@ -1,6 +1,6 @@
 {
   "mcpServers": {
-    "gasless": {
+    "pharless": {
       "command": "node",
       "args": ["--import", "tsx", "src/server.ts"]
     }

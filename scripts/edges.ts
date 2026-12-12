@@ -7,7 +7,7 @@
  *   gas limit at the cap            -> Approved        gas limit cap + 1          -> GasLimitTooHigh
  *   reserve exactly = budget        -> Approved        reserve = budget + 1 wei   -> InsufficientBudget
  *   wrong target / selector / value -> declined        an address with no budget  -> InsufficientBudget
- * Then the same request through GaslessMCP's safety rules, to show they refuse before signing.
+ * Then the same request through Pharless's safety rules, to show they refuse before signing.
  */
 import { mkdirSync, writeFileSync } from "node:fs";
 import { getAddress, type Address, type Hex } from "viem";
@@ -67,7 +67,7 @@ async function main() {
     console.log(`${pass ? "✓" : "x"} ${k.id} ${k.what.padEnd(48)} ${got.decision}`);
   }
 
-  // The same edges through GaslessMCP's safety rules: the guard refuses before anything is signed.
+  // The same edges through Pharless's safety rules: the guard refuses before anything is signed.
   const guard = (gasLimit: bigint, reserveWei: bigint, decision: string) =>
     evaluate({
       policy: { ...policy, sessionCapWei: budget * 2n }, target: ATLANTIC.contracts.referenceApp, value: 0n, activated: true, simulation: { ok: true },
@@ -76,7 +76,7 @@ async function main() {
     });
   const g2 = guard(cap + 1n, 0n, "GasLimitTooHigh");
   const g4 = guard(1n, budget + 1n, "InsufficientBudget");
-  console.log(`\nGaslessMCP's safety rules, with the session limit set above the budget: E2 -> ${g2.go ? "would send" : g2.reason}, E4 -> ${g4.go ? "would send" : g4.reason}. Neither is signed.`);
+  console.log(`\nPharless's safety rules, with the session limit set above the budget: E2 -> ${g2.go ? "would send" : g2.reason}, E4 -> ${g4.go ? "would send" : g4.reason}. Neither is signed.`);
 
   const passed = results.filter((r) => r.pass).length;
   console.log(`\n${passed} of ${results.length} edges behave exactly as the policy states.`);

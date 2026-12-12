@@ -5,8 +5,8 @@
 You need Node.js 20 or newer and Git.
 
 ```bash
-git clone https://github.com/temipaul977-lab/gaslessmcp
-cd gaslessmcp
+git clone https://github.com/temipaul977-lab/pharless
+cd pharless
 npm ci
 npm test
 ```
@@ -33,7 +33,7 @@ cp .env.example .env
 
 Open `.env` in a text editor and paste each private key after `PRIVATE_KEY_A=`, `PRIVATE_KEY_B=` and `PRIVATE_KEY_C=`. In MetaMask: account menu → Account details → Show private key.
 
-`.env` stays on your computer: git ignores it, and GaslessMCP never sends keys to the agent or writes them to evidence files. Never paste a key into a chat, issue or form.
+`.env` stays on your computer: git ignores it, and Pharless never sends keys to the agent or writes them to evidence files. Never paste a key into a chat, issue or form.
 
 ## 4. Try it
 
@@ -47,8 +47,8 @@ npm run cli -- send A --run 1 --broadcast  # sends one sponsored action
 
 ## 5. Connect an AI assistant
 
-Claude Desktop: Settings → Developer → Edit Config, then add the block that `npx -y github:temipaul977-lab/gaslessmcp config` prints, with the full path to your `.env` in `GASLESS_ENV_FILE`. On Windows use forward slashes, for example `C:/Users/you/gasless/.env`. Restart Claude Desktop.
+Claude Desktop: Settings → Developer → Edit Config, then add the block that `npx -y github:temipaul977-lab/pharless config` prints, with the full path to your `.env` in `GASLESS_ENV_FILE`. On Windows use forward slashes, for example `C:/Users/you/gasless/.env`. Restart Claude Desktop.
 
-From a clone instead of npx: use `"command": "node"` and `"args": ["/full/path/to/gaslessmcp/bin/gaslessmcp.mjs", "mcp"]`. The `.env` in the clone is found automatically.
+From a clone instead of npx: use `"command": "node"` and `"args": ["/full/path/to/pharless/bin/pharless.mjs", "mcp"]`. The `.env` in the clone is found automatically.
 
-Claude Code: `claude mcp add gasless -- node /full/path/to/gaslessmcp/bin/gaslessmcp.mjs mcp`
+Claude Code: `claude mcp add pharless -- node /full/path/to/pharless/bin/pharless.mjs mcp`

@@ -5,7 +5,7 @@ import { GaslessAgent, referenceRun, type Call } from "./agent.js";
 
 const out = (o: unknown) => console.log(JSON.stringify(o, (_k, v) => (typeof v === "bigint" ? v.toString() : v), 2));
 
-const HELP = `gaslessmcp: gasless Pharos actions with safety rules
+const HELP = `pharless: gasless Pharos actions with safety rules
 
   npm run cli -- accounts                      labels and addresses from .env (never keys)
   npm run cli -- status [A|B|C|0x...]          activation, sponsor budget, session limit

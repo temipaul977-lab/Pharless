@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// One entry point for npx:  npx -y github:temipaul977-lab/gaslessmcp <command>
+// One entry point for npx:  npx -y github:temipaul977-lab/pharless <command>
 //   mcp      start the MCP server on stdio (what Claude, Cursor and other agents launch)
 //   demo     the whole story offline in five seconds, no keys or network
 //   config   print the JSON to paste into an MCP client's config
@@ -22,9 +22,9 @@ if (cmd === "mcp") {
     JSON.stringify(
       {
         mcpServers: {
-          gasless: {
+          pharless: {
             command: "npx",
-            args: ["-y", "github:temipaul977-lab/gaslessmcp", "mcp"],
+            args: ["-y", "github:temipaul977-lab/pharless", "mcp"],
             env: { GASLESS_ENV_FILE: "<full path to your .env, e.g. " + envFile + ">" },
           },
         },

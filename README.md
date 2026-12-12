@@ -6,7 +6,7 @@
 
 *Pharos was the lighthouse of Alexandria, the light that kept ships off the rocks. Pharless does that for AI agents on Pharos: it lets them move without paying gas, and steers them clear of costly mistakes like failed calls, wrong contracts and wasted sponsor budget.*
 
-Pharless (package `gaslessmcp`) is an [MCP](https://modelcontextprotocol.io) server. Plug it into Claude Desktop, Claude Code, Cursor or any MCP client, and the assistant can run actions on Pharos Atlantic as native sponsored transactions (type `0x53`): a sponsor contract pays the gas, and the user's own address stays `msg.sender`.
+Pharless is an [MCP](https://modelcontextprotocol.io) server. Plug it into Claude Desktop, Claude Code, Cursor or any MCP client, and the assistant can run actions on Pharos Atlantic as native sponsored transactions (type `0x53`): a sponsor contract pays the gas, and the user's own address stays `msg.sender`.
 
 Pharos's [sponsored-transaction proposal](https://github.com/PharosNetwork/pharos-proposal/blob/main/proposals/sponsored_transaction.md) names AI agents as the motivating case. An agent with sponsorship can also waste a sponsor's budget in seconds, so every send goes through seven rules that the agent cannot switch off:
 
@@ -26,12 +26,12 @@ Built for **Build Gasless on Pharos**, Track 3 (minimal gasless app or agent loo
 
 ## Judge in 60 seconds
 
-**Website: https://temipaul977-lab.github.io/gaslessmcp/** (try the agent in your browser, check who paid for any Atlantic transaction, see the live proof).
+**Website: https://temipaul977-lab.github.io/pharless/** (try the agent in your browser, check who paid for any Atlantic transaction, see the live proof).
 
 No wallet, no keys, no account needed. Node 20 or newer.
 
 ```bash
-npx -y github:temipaul977-lab/gaslessmcp demo   # the whole agent story, offline, in about 5 seconds
+npx -y github:temipaul977-lab/pharless demo   # the whole agent story, offline, in about 5 seconds
 ```
 
 Or from a clone:
@@ -52,7 +52,7 @@ The demo runs the real agent code against `src/simulator.ts`, an in-memory Atlan
 
 | What the challenge asks | Where to check it |
 | --- | --- |
-| Practical engineering value | An MCP server any agent can plug into ([tools](#the-tools-the-agent-gets)), seven rules enforced in code ([table](#gaslessmcp)), ~9× more actions per budget from thrifty sizing ([why](docs/FEE_ATTRIBUTION.md#thrifty-sizing)), and an [agent skill file](skills/gaslessmcp/SKILL.md) |
+| Practical engineering value | An MCP server any agent can plug into ([tools](#the-tools-the-agent-gets)), seven rules enforced in code ([table](#pharless)), ~9× more actions per budget from thrifty sizing ([why](docs/FEE_ATTRIBUTION.md#thrifty-sizing)), and an [agent skill file](skills/pharless/SKILL.md) |
 | Boundary-verification script | [`scripts/verify.ts`](scripts/verify.ts): cases A1–A3 (identity and call isolation), B1–B3 (fee attribution and quota), B control. [Table below](#boundary-verification) |
 | Confirmed receipts for at least 2 boundary cases | **7 of 7 passed on Atlantic**: [SUBMISSION_PROOF.md](SUBMISSION_PROOF.md), from [`evidence/verify-2026-12-12T16-41-24-211Z.json`](evidence/verify-2026-12-12T16-41-24-211Z.json) |
 | Live agent session, measured | [`scripts/session.ts`](scripts/session.ts) drives the real MCP server over MCP: 5 actions from B all sponsored, B paid 0, `run(0)` refused before signing. **0.000038525 PHRS per action, so B's budget buys 252 more actions, against 28 with estimate + 20% at `eth_gasPrice`** ([report](evidence/session-report-2026-12-12T17-52-12-362Z.json)) |
@@ -79,14 +79,14 @@ The same operations are available from the command line: `npm run cli -- help`.
 ## Use it from Claude Desktop, Cursor or any MCP client
 
 1. Make a folder for your settings, copy [`.env.example`](.env.example) into it as `.env`, and fill in testnet keys (see [docs/SETUP.md](docs/SETUP.md)).
-2. Run `npx -y github:temipaul977-lab/gaslessmcp config` and paste what it prints into your client's MCP config (Claude Desktop: Settings → Developer → Edit Config). Put the full path to your `.env` in `GASLESS_ENV_FILE`:
+2. Run `npx -y github:temipaul977-lab/pharless config` and paste what it prints into your client's MCP config (Claude Desktop: Settings → Developer → Edit Config). Put the full path to your `.env` in `GASLESS_ENV_FILE`:
 
 ```json
 {
   "mcpServers": {
-    "gasless": {
+    "pharless": {
       "command": "npx",
-      "args": ["-y", "github:temipaul977-lab/gaslessmcp", "mcp"],
+      "args": ["-y", "github:temipaul977-lab/pharless", "mcp"],
       "env": { "GASLESS_ENV_FILE": "/full/path/to/.env" }
     }
   }
@@ -95,9 +95,9 @@ The same operations are available from the command line: `npm run cli -- help`.
 
 3. Restart the client and ask: *"Check my Pharos gasless status for account A, then do 3 actions."*
 
-**Claude Code**: open a clone of this repo and approve the `gasless` server from `.mcp.json` when asked.
+**Claude Code**: open a clone of this repo and approve the `pharless` server from `.mcp.json` when asked.
 
-**Agent skill**: [`skills/gaslessmcp/SKILL.md`](skills/gaslessmcp/SKILL.md) tells an agent how to use the tools: check status, plan, dry-run, send, and what to do with each refusal. Drop it into any skills folder that reads `SKILL.md`.
+**Agent skill**: [`skills/pharless/SKILL.md`](skills/pharless/SKILL.md) tells an agent how to use the tools: check status, plan, dry-run, send, and what to do with each refusal. Drop it into any skills folder that reads `SKILL.md`.
 
 ## Boundary verification
 
@@ -124,7 +124,7 @@ The run writes `evidence/verify-<time>.json`, which anyone can re-check with `np
 | Agent loop and fee attribution, offline | Done. Simulated Atlantic in tests and `npm run demo` |
 | Exact-edge checks against the live sponsor | Done. 9 of 9 at a pinned block ([evidence/edges.json](evidence/edges.json)) |
 | CI and secret scan | Done. Node 20, 22 and 24 |
-| Website | Live at https://temipaul977-lab.github.io/gaslessmcp/, deployed from `site/` on every push |
+| Website | Live at https://temipaul977-lab.github.io/pharless/, deployed from `site/` on every push |
 | One-line install and agent skill file | Done |
 | Fee attribution (`explain`) | Done. Checked against live Atlantic transactions |
 | MCP server and CLI | Done |

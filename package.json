@@ -1,5 +1,5 @@
 {
-  "name": "gaslessmcp",
+  "name": "pharless",
   "version": "1.0.0",
   "description": "Pharless: gasless Pharos transactions for AI agents (MCP)",
   "scripts": {
@@ -34,7 +34,8 @@
   },
   "type": "module",
   "bin": {
-    "gaslessmcp": "bin/gaslessmcp.mjs"
+    "pharless": "bin/pharless.mjs",
+    "gaslessmcp": "bin/pharless.mjs"
   },
   "engines": {
     "node": ">=20"

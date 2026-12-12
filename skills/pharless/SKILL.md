@@ -1,5 +1,5 @@
 ---
-name: gaslessmcp
+name: pharless
 description: Send gasless (sponsored) transactions on Pharos Atlantic testnet through the Pharless tools, safely and within the user's limits. Use when the user asks to run, send or check a sponsored or gasless action on Pharos, or asks who paid for a Pharos transaction.
 ---
 
@@ -48,8 +48,8 @@ A refusal happens before signing, so nothing was spent. Each result has a `reaso
 ## Setup (for the user, not for you)
 
 ```
-npx -y github:temipaul977-lab/gaslessmcp demo     # see it work offline, no keys
-npx -y github:temipaul977-lab/gaslessmcp config   # print the MCP config to paste
+npx -y github:temipaul977-lab/pharless demo     # see it work offline, no keys
+npx -y github:temipaul977-lab/pharless config   # print the MCP config to paste
 ```
 
 Then copy `.env.example` to `.env`, fill in testnet keys, and set `GASLESS_ENV_FILE` in the MCP config to its full path.
