@@ -1,12 +1,17 @@
 :root{
+  /* The whole palette is three colors. Every other shade below is a mix of these. */
+  --navy:#0b1726;--cream:#f6f1e7;--red:#e4402f;
   color-scheme:light dark;
-  --night:#0b1726;--sea:#13304a;--paper:#f6f1e7;--red:#e4402f;--beam:#fff1c7;
-  --bg:light-dark(#ffffff,#0b1726);
-  --ink:light-dark(#0b1726,#f3efe6);
-  --muted:light-dark(#4a5868,#a9b6c4);
-  --line:light-dark(#dde3ea,#24384d);
-  --card:light-dark(#f3f6f9,#102236);
-  --ok:light-dark(#0b7a4b,#5fd49b);
+  --bg:light-dark(var(--cream),var(--navy));
+  --ink:light-dark(var(--navy),var(--cream));
+  --muted:color-mix(in srgb,var(--ink) 66%,var(--bg));
+  --line:color-mix(in srgb,var(--ink) 16%,var(--bg));
+  --card:color-mix(in srgb,var(--ink) 5%,var(--bg));
+  --panel:color-mix(in srgb,var(--ink) 9%,var(--bg));
+  --soft-red:color-mix(in srgb,var(--red) 14%,var(--bg));
+  --shine:light-dark(color-mix(in srgb,var(--red) 55%,var(--cream)),var(--cream));
+  /* Kept for the night scene and older rules. */
+  --night:var(--navy);--paper:var(--cream);--beam:var(--cream);--ok:var(--ink);
 }
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -26,21 +31,21 @@ pre{overflow-x:auto;margin:0}
 .band{padding-block:clamp(36px,5vw,80px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .band>*{max-width:1240px;margin-inline:auto}
 
-.nav{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:20px;padding-block:12px;background:var(--night);color:var(--paper);flex-wrap:wrap}
+.nav{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:20px;padding-block:12px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--ink);flex-wrap:wrap;border-bottom:1px solid var(--line)}
 .nav>*{margin:0}
-.brand .logo{border-radius:8px;filter:drop-shadow(0 2px 8px rgba(228,64,47,.35))}
+.brand .logo{border-radius:8px;filter:drop-shadow(0 2px 8px color-mix(in srgb,var(--red) 35%,transparent))}
 .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;text-decoration:none;margin-right:auto}
 .links{display:flex;gap:4px;flex-wrap:wrap}
-.links a{text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:500;font-size:15px;color:#d6dde6}
-.links a:hover,.links a:focus-visible{background:#1b3149;color:#fff}
-.links .gh{border:1px solid #33506d}
+.links a{text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:500;font-size:15px;color:var(--muted)}
+.links a:hover,.links a:focus-visible{background:var(--panel);color:var(--ink)}
+.links .gh{border:1px solid var(--line)}
 
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:0;padding:0;background:var(--night);color:var(--paper);max-width:none}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:0;padding:0;background:var(--bg);color:var(--ink);max-width:none}
 .hero>*{max-width:none;margin:0}
 .hero-copy{display:flex;flex-direction:column;justify-content:center;gap:22px;padding:clamp(36px,6vw,96px) clamp(16px,4vw,64px) clamp(36px,6vw,96px) max(5vw,16px)}
-.hero h1{color:#fff}
-.lede{font-size:18px;color:#c9d3de;max-width:58ch}
-.hero .small{color:#8fa1b4}
+.hero h1{color:var(--ink)}
+.lede{font-size:18px;color:var(--muted);max-width:58ch}
+.hero .small{color:var(--muted)}
 .hero-art{margin:0;min-height:420px;position:relative}
 .hero-art svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .beam{transform-origin:430px 170px;animation:sweep 7s ease-in-out infinite alternate}
@@ -49,25 +54,25 @@ pre{overflow-x:auto;margin:0}
 
 .ctas{display:flex;gap:12px;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 20px;border-radius:10px;font:700 16px Archivo,sans-serif;text-decoration:none;border:1.5px solid currentColor;background:transparent;color:inherit;cursor:pointer}
-.btn.primary{background:var(--red);border-color:var(--red);color:#fff}
+.btn.primary{background:var(--red);border-color:var(--red);color:var(--cream)}
 .btn:hover{filter:brightness(1.08)}
-:focus-visible{outline:3px solid var(--beam);outline-offset:2px}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 
-.figures{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;background:var(--red);color:#fff;padding-block:36px}
+.figures{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;background:var(--red);color:var(--cream);padding-block:36px}
 .figures{max-width:none}
 .fig b{display:block;font-size:clamp(36px,4vw,52px);line-height:1;font-weight:800}
-.fig span{display:block;margin-top:8px;font-size:15px;line-height:1.4;color:#ffe9e4}
+.fig span{display:block;margin-top:8px;font-size:15px;line-height:1.4;color:color-mix(in srgb,var(--cream) 88%,var(--red))}
 
 .sec-head{display:grid;gap:12px;margin-bottom:32px}
 .sec-head p{color:var(--muted);max-width:70ch;font-size:17px}
 
 .console{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px}
-.chat{background:var(--night);color:var(--paper);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:12px;min-height:360px}
+.chat{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:12px;min-height:360px}
 .msg{max-width:88%;padding:12px 16px;border-radius:14px;font-size:15px;line-height:1.45}
-.msg.user{align-self:flex-end;background:var(--red);color:#fff;border-bottom-right-radius:4px}
-.msg.bot{background:#16304a;border-bottom-left-radius:4px}
-.msg.stop{background:#3a1d22}
-.tool{display:block;font:600 12px "JetBrains Mono",monospace;color:var(--beam);margin-bottom:4px}
+.msg.user{align-self:flex-end;background:var(--red);color:var(--cream);border-bottom-right-radius:4px}
+.msg.bot{background:var(--bg);border-bottom-left-radius:4px}
+.msg.stop{background:var(--soft-red);box-shadow:inset 3px 0 0 var(--red)}
+.tool{display:block;font:600 12px "JetBrains Mono",monospace;color:var(--red);margin-bottom:4px}
 .side{display:flex;flex-direction:column;gap:16px}
 .chips{display:grid;gap:8px}
 .chips button{min-height:46px;text-align:left;padding:10px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:500 16px Archivo,sans-serif;cursor:pointer}
@@ -81,7 +86,7 @@ pre{overflow-x:auto;margin:0}
 .rules{background:var(--card)}
 .steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;counter-reset:s}
 .steps li{counter-increment:s;background:var(--bg);border-radius:14px;padding:18px 18px 18px 60px;position:relative;display:grid;gap:4px}
-.steps li::before{content:counter(s);position:absolute;left:18px;top:16px;width:30px;height:30px;border-radius:50%;background:var(--night);color:var(--beam);display:grid;place-items:center;font-weight:800;font-size:15px}
+.steps li::before{content:counter(s);position:absolute;left:18px;top:16px;width:30px;height:30px;border-radius:50%;background:var(--soft-red);color:var(--red);display:grid;place-items:center;font-weight:800;font-size:15px}
 .steps b{font-size:17px}
 .steps span{color:var(--muted);font-size:15px}
 
@@ -94,22 +99,22 @@ td.wait{color:var(--muted)}
 td.wait::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--muted);margin-right:8px;vertical-align:1px}
 td.ok{color:var(--ok);font-weight:700}
 
-.explain{background:var(--night);color:var(--paper)}
-.explain .sec-head p,.explain .small{color:#a9b6c4}
+.explain{background:var(--card);color:var(--ink)}
+.explain .sec-head p,.explain .small{color:var(--muted)}
 .ask{display:grid;gap:8px;margin-bottom:20px}
 .row{display:flex;gap:10px;flex-wrap:wrap}
-.row input{flex:1 1 320px;min-height:48px;padding:10px 14px;border-radius:10px;border:1.5px solid #33506d;background:#0f2235;color:#fff;font:16px "JetBrains Mono",monospace}
-.verdict{background:#102a42;border-radius:16px;padding:24px;display:grid;gap:14px}
-.tag{justify-self:start;padding:6px 12px;border-radius:999px;font-weight:700;font-size:14px;background:var(--beam);color:var(--night)}
-.tag.rev{background:#ffd2c9;color:#6b1a10}
+.row input{flex:1 1 320px;min-height:48px;padding:10px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:16px "JetBrains Mono",monospace}
+.verdict{background:var(--panel);border-radius:16px;padding:24px;display:grid;gap:14px}
+.tag{justify-self:start;padding:6px 12px;border-radius:999px;font-weight:700;font-size:14px;background:var(--ink);color:var(--bg)}
+.tag.rev{background:var(--soft-red);color:var(--red)}
 dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin:0}
-dt{font-size:13px;color:#a9b6c4}dd{margin:2px 0 0;font-weight:700}
+dt{font-size:13px;color:var(--muted)}dd{margin:2px 0 0;font-weight:700}
 
 .cmds{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
 .cmds>div{background:var(--card);border-radius:14px;padding:18px;display:grid;gap:10px;align-content:start}
-.cmds pre{background:var(--night);color:var(--beam);padding:12px 14px;border-radius:10px}
+.cmds pre{background:var(--navy);color:var(--cream);padding:12px 14px;border-radius:10px}
 
-.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;background:var(--night);color:#a9b6c4;font-size:14px;padding-block:28px}
+.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;background:var(--card);color:var(--muted);font-size:14px;padding-block:28px;border-top:1px solid var(--line)}
 .foot>*{margin:0}
 
 @media(max-width:860px){
@@ -122,17 +127,17 @@ dt{font-size:13px;color:#a9b6c4}dd{margin:2px 0 0;font-weight:700}
   .links a{padding:8px 8px;font-size:14px}
   table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--muted);font-weight:400}
 }
-.msg.warn{background:#3b3216}
+.msg.warn{background:var(--soft-red)}
 .chips button:disabled{opacity:.55;cursor:progress}
 .chips .reset{background:transparent}
-.tag.ok{background:#c9f2dc;color:#0b4f31}.tag.bad{background:#ffd2c9;color:#6b1a10}.tag.plain{background:#dfe6ee;color:#13304a}
+.tag.ok{background:var(--ink);color:var(--bg)}.tag.bad{background:var(--red);color:var(--cream)}.tag.plain{background:var(--line);color:var(--ink)}
 td.bad{color:var(--red);font-weight:700}
 td a{color:inherit;font-family:"JetBrains Mono",monospace;font-weight:400;font-size:13px}
 .proof-note{margin-top:16px}
 .examples{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:20px}
-.examples button{min-height:44px;padding:8px 14px;border-radius:999px;border:1.5px solid #33506d;background:transparent;color:var(--paper);font:500 15px Archivo,sans-serif;cursor:pointer}
-.examples button:hover{border-color:var(--beam)}
-.verdict a{color:var(--beam)}
+.examples button{min-height:44px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:500 15px Archivo,sans-serif;cursor:pointer}
+.examples button:hover{border-color:var(--red)}
+.verdict a{color:var(--red)}
 .chat{max-height:520px;overflow-y:auto}
 .msg,.verdict p,dd,td{overflow-wrap:anywhere}
 @media(max-width:600px){
@@ -149,27 +154,27 @@ td a{color:inherit;font-family:"JetBrains Mono",monospace;font-weight:400;font-s
 .copy{justify-self:start;min-height:40px;padding:6px 14px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:600 14px Archivo,sans-serif;cursor:pointer}
 .copy:hover{border-color:var(--red)}
 @media(min-width:861px){main>section[id]{min-height:calc(100svh - var(--navh,64px))}}
-.story{font-size:15px;color:#d9c58f;border-left:3px solid var(--red);padding-left:12px;max-width:58ch}
+.story{font-size:15px;color:var(--muted);border-left:3px solid var(--red);padding-left:12px;max-width:58ch}
 
 /* ---- Wordmark: "Phar" in paper, "less" lit like the lantern, with a beam of light sweeping across ---- */
 .word{position:relative;display:inline-block;letter-spacing:-.01em;line-height:1}
-.word .less{background:linear-gradient(100deg,#ff6b45,#ffb347 60%,#ffd27a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.word .less{color:var(--red)}
 .word::after{content:attr(data-text);position:absolute;inset:0;pointer-events:none;color:transparent;
-  background:linear-gradient(105deg,transparent 35%,rgba(255,248,224,.95) 48%,rgba(255,248,224,.95) 52%,transparent 65%) no-repeat;
+  background:linear-gradient(105deg,transparent 35%,var(--shine) 48%,var(--shine) 52%,transparent 65%) no-repeat;
   background-size:250% 100%;background-position:150% 0;-webkit-background-clip:text;background-clip:text;animation:shine 7s ease-in-out 1s infinite}
 .brand:hover .word::after,.hero-title:hover .word::after{animation:shine 1.1s ease-out 1}
 @keyframes shine{0%{background-position:150% 0}22%,100%{background-position:-50% 0}}
 .brand .logo{transition:transform .35s cubic-bezier(.3,1.6,.5,1),filter .35s}
-.brand:hover .logo{transform:rotate(-8deg) scale(1.12);filter:drop-shadow(0 0 12px rgba(255,160,80,.75))}
+.brand:hover .logo{transform:rotate(-8deg) scale(1.12);filter:drop-shadow(0 0 12px color-mix(in srgb,var(--red) 70%,transparent))}
 
 .hero-title{display:flex;flex-direction:column;gap:18px}
-.hero-title .big{font-size:clamp(64px,9vw,120px);letter-spacing:-.04em;color:#fff;padding-bottom:.06em}
-.hero-title .big .less{filter:drop-shadow(0 0 22px rgba(255,140,60,.35))}
-.hero-title .tagline{font-size:clamp(24px,2.6vw,34px);line-height:1.15;letter-spacing:-.01em;color:#fff}
-.ticker{display:flex;align-items:center;gap:10px;font:600 15px "JetBrains Mono",monospace;color:var(--beam);min-height:1.5em}
-.ticker .dot{width:9px;height:9px;border-radius:50%;background:#5fd49b;box-shadow:0 0 0 0 rgba(95,212,155,.6);animation:ping 2s infinite}
+.hero-title .big{font-size:clamp(64px,9vw,120px);letter-spacing:-.04em;color:var(--ink);padding-bottom:.06em}
+.hero-title .big .less{filter:drop-shadow(0 0 22px color-mix(in srgb,var(--red) 35%,transparent))}
+.hero-title .tagline{font-size:clamp(24px,2.6vw,34px);line-height:1.15;letter-spacing:-.01em;color:var(--ink)}
+.ticker{display:flex;align-items:center;gap:10px;font:600 15px "JetBrains Mono",monospace;color:var(--ink);min-height:1.5em}
+.ticker .dot{width:9px;height:9px;border-radius:50%;background:var(--red);box-shadow:0 0 0 0 color-mix(in srgb,var(--red) 60%,transparent);animation:ping 2s infinite}
 #tick{transition:opacity .35s,transform .35s}#tick.out{opacity:0;transform:translateY(6px)}
-@keyframes ping{70%{box-shadow:0 0 0 9px rgba(95,212,155,0)}100%{box-shadow:0 0 0 0 rgba(95,212,155,0)}}
+@keyframes ping{70%{box-shadow:0 0 0 9px transparent}100%{box-shadow:0 0 0 0 transparent}}
 
 /* ---- Hero scene: the beam follows the pointer, the lantern breathes, the boat rocks ---- */
 .hero-art{cursor:crosshair;touch-action:pan-y}
@@ -181,16 +186,16 @@ td a{color:inherit;font-family:"JetBrains Mono",monospace;font-weight:400;font-s
 .stars circle{animation:twinkle 3s ease-in-out infinite}
 .stars circle:nth-child(2n){animation-delay:1.1s}.stars circle:nth-child(3n){animation-delay:2s}
 @keyframes twinkle{50%{opacity:.25}}
-.hint{position:absolute;left:14px;bottom:12px;margin:0;font:600 12px "JetBrains Mono",monospace;color:#cfd9e4;background:rgba(7,17,31,.6);padding:5px 10px;border-radius:999px;transition:opacity .4s}
+.hint{position:absolute;left:14px;bottom:12px;margin:0;font:600 12px "JetBrains Mono",monospace;color:var(--cream);background:color-mix(in srgb,var(--navy) 65%,transparent);padding:5px 10px;border-radius:999px;transition:opacity .4s}
 .hero-art.follow .hint{opacity:0}
 
 /* ---- Small hover lifts and scroll reveals ---- */
 .btn{transition:transform .2s,box-shadow .2s,filter .2s}
-.btn:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(228,64,47,.28)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 22px color-mix(in srgb,var(--red) 28%,transparent)}
 .chips button{transition:transform .15s,border-color .15s}
 .chips button:hover:not(:disabled){transform:translateX(4px)}
 .rules li{transition:transform .2s,box-shadow .2s}
-.rules li:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(11,23,38,.18)}
+.rules li:hover{transform:translateY(-3px);box-shadow:0 10px 26px color-mix(in srgb,var(--navy) 18%,transparent)}
 .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
 .reveal.in{opacity:1;transform:none}
 
@@ -204,9 +209,9 @@ td a{color:inherit;font-family:"JetBrains Mono",monospace;font-weight:400;font-s
 .session{margin-top:28px;padding:22px;border:1.5px solid var(--line);border-radius:14px;background:var(--card)}
 .session h3{font-size:20px;margin-bottom:4px}
 .session-figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:16px 0 12px}
-.session-figs div{background:var(--night);color:var(--paper);border-radius:12px;padding:16px}
-.session-figs b{display:block;font-size:clamp(30px,3.4vw,42px);line-height:1;font-weight:800;color:#ffb347}
-.session-figs span{display:block;margin-top:8px;font-size:14px;line-height:1.4;color:#d6dde6}
+.session-figs div{background:var(--navy);color:var(--cream);border-radius:12px;padding:16px}
+.session-figs b{display:block;font-size:clamp(30px,3.4vw,42px);line-height:1;font-weight:800;color:var(--red)}
+.session-figs span{display:block;margin-top:8px;font-size:14px;line-height:1.4;color:color-mix(in srgb,var(--cream) 80%,var(--navy))}
 .session a{color:inherit}
 
 /* The whole lighthouse, island included, fits the first screen on any laptop: the picture is
@@ -219,8 +224,30 @@ td a{color:inherit;font-family:"JetBrains Mono",monospace;font-weight:400;font-s
 /* Phones: GitHub moves up beside the name, so the section links fit in one row. */
 .gh-top{display:none}
 @media(max-width:600px){
-  .gh-top{display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border:1px solid #33506d;border-radius:8px;color:#d6dde6;text-decoration:none;font-weight:600;font-size:14px}
+  .gh-top{display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border:1px solid var(--line);border-radius:8px;color:var(--ink);text-decoration:none;font-weight:600;font-size:14px}
   .links .gh{display:none}
   .links{justify-content:space-between}
   .links a{padding:8px 6px}
 }
+
+/* ---- Theme switch ---- */
+.theme{order:3;display:inline-grid;place-items:center;width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.theme:hover{border-color:var(--red);color:var(--red)}
+.theme svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.theme .moon{fill:currentColor;stroke:none}
+.theme .sun{display:none}
+:root[data-mode=dark] .theme .moon{display:none}:root[data-mode=dark] .theme .sun{display:block}
+.links{order:2}
+@media(max-width:600px){.gh-top,.theme{order:1}.theme{width:36px;height:36px}}
+
+/* ---- Visual structure: numbered eyebrows and rule icons ---- */
+.eyebrow{display:flex;align-items:center;gap:10px;font:600 13px "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--red)}
+.eyebrow span{display:inline-grid;place-items:center;min-width:30px;height:22px;padding:0 6px;border-radius:6px;background:var(--soft-red)}
+.eyebrow::after{content:"";flex:0 0 48px;height:2px;background:linear-gradient(90deg,var(--red),transparent)}
+.steps li{padding:18px 40px 18px 70px}
+.steps li::before{content:"0" counter(s);left:auto;right:14px;top:14px;width:auto;height:auto;background:none;color:var(--muted);font:600 12px "JetBrains Mono",monospace}
+.steps .ic{position:absolute;left:16px;top:16px;width:40px;height:40px;border-radius:12px;background:var(--soft-red);color:var(--red);display:grid;place-items:center}
+.steps .ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.steps li{border:1px solid var(--line)}
+.rules li:hover .ic{background:var(--red);color:var(--cream)}
+.cmds>div{border:1px solid var(--line)}

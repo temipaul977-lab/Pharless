@@ -8,7 +8,8 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="theme-color" content="#0b1726">
+<meta name="theme-color" content="#f6f1e7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1726" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Pharless: gasless Pharos transactions for AI agents">
 <meta property="og:description" content="An MCP server that lets Claude, Cursor or any assistant send Pharos sponsored transactions, with seven safety rules in code so it never wastes the sponsor's budget.">
@@ -21,6 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script>try{const t=localStorage.getItem("pharless-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -31,6 +33,10 @@
     <span class="word" data-text="Pharless"><span class="phar">Phar</span><span class="less">less</span></span>
   </a>
   <a class="gh-top" href="https://github.com/temipaul977-lab/Pharless" aria-label="Pharless on GitHub"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.34c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.72 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.22 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0z"/></svg>GitHub</a>
+  <button type="button" class="theme" id="themeBtn" aria-label="Switch between dark and light mode">
+    <svg class="moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+    <svg class="sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+  </button>
   <nav class="links">
     <a href="#try">Try it</a>
     <a href="#rules">Rules</a>
@@ -60,27 +66,27 @@
       <defs>
         <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#07111f"/><stop offset="1" stop-color="#16314d"/></linearGradient>
         <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#123049"/><stop offset="1" stop-color="#081624"/></linearGradient>
-        <linearGradient id="ray" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#fff1c7" stop-opacity=".85"/><stop offset="1" stop-color="#fff1c7" stop-opacity="0"/></linearGradient>
+        <linearGradient id="ray" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#f6f1e7" stop-opacity=".85"/><stop offset="1" stop-color="#f6f1e7" stop-opacity="0"/></linearGradient>
         <linearGradient id="tower" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f6f1e7"/><stop offset=".6" stop-color="#e7e0d2"/><stop offset="1" stop-color="#b9b2a5"/></linearGradient>
-        <radialGradient id="halo"><stop offset="0" stop-color="#fff6d8" stop-opacity=".9"/><stop offset=".4" stop-color="#ffcf70" stop-opacity=".35"/><stop offset="1" stop-color="#ff9d3c" stop-opacity="0"/></radialGradient>
+        <radialGradient id="halo"><stop offset="0" stop-color="#f6f1e7" stop-opacity=".9"/><stop offset=".4" stop-color="#f6f1e7" stop-opacity=".35"/><stop offset="1" stop-color="#f6f1e7" stop-opacity="0"/></radialGradient>
         <clipPath id="tw"><path d="M392 470 404 200h52l12 270z"/></clipPath>
       </defs>
       <rect width="600" height="560" fill="url(#sky)"/>
-      <g fill="#dfe8f5" opacity=".8" class="stars">
+      <g fill="#f6f1e7" opacity=".8" class="stars">
         <circle cx="60" cy="50" r="1.4"/><circle cx="140" cy="95" r="1"/><circle cx="220" cy="40" r="1.6"/><circle cx="300" cy="120" r="1"/><circle cx="520" cy="60" r="1.3"/><circle cx="560" cy="150" r="1"/><circle cx="90" cy="170" r="1.1"/><circle cx="250" cy="200" r="1"/>
       </g>
-      <circle cx="120" cy="110" r="26" fill="#e9eef6" opacity=".9"/><circle cx="131" cy="102" r="24" fill="#0b1829"/>
+      <circle cx="120" cy="110" r="26" fill="#f6f1e7" opacity=".9"/><circle cx="131" cy="102" r="24" fill="#0b1829"/>
       <g class="lh" transform="translate(430 470) scale(.72) translate(-430 -470)"><g class="beam" id="beam"><path d="M430 170-160 40v260z" fill="url(#ray)"/></g>
       <circle class="halo" cx="430" cy="171" r="46" fill="url(#halo)"/></g>
       <path d="M0 360c80-10 160 6 240-2s160-14 240-6 90 8 120 4v204H0z" fill="#1b3a57"/>
       <path d="M0 330h600v230H0z" fill="url(#sea)"/>
       <path d="M0 360c60-8 120 4 180 0s140-10 210 0 150 6 210-2" stroke="#2c5476" stroke-width="2" fill="none"/>
       <path d="M0 410c80-6 150 6 230 0s160-8 240 0 100 4 130 0" stroke="#24486a" stroke-width="2" fill="none"/>
-      <path d="M40 300 0 70v40l40 190" fill="#fff1c7" opacity=".06"/>
+      <path d="M40 300 0 70v40l40 190" fill="#f6f1e7" opacity=".06"/>
       <g class="ship"><g transform="translate(110 318)">
-        <path d="M0 22h96l-14 16H12z" fill="#e8463a"/><path d="M12 38h70l-6 4H18z" fill="#9b2a22"/>
+        <path d="M0 22h96l-14 16H12z" fill="#e4402f"/><path d="M12 38h70l-6 4H18z" fill="#9b2a22"/>
         <path d="M40 22V-8l30 30z" fill="#f6f1e7"/><path d="M40 22V-8L20 22z" fill="#c9c2b5"/>
-        <path d="M-10 44h120" stroke="#fff1c7" stroke-opacity=".25" stroke-width="2"/>
+        <path d="M-10 44h120" stroke="#f6f1e7" stroke-opacity=".25" stroke-width="2"/>
       </g></g>
       <path d="M330 470c20-40 60-56 110-56s110 14 140 56l20 90H320z" fill="#0e1e2d"/>
       <path d="M350 470c24-30 60-40 96-40" stroke="#2a4157" stroke-width="3" fill="none"/>
@@ -92,10 +98,10 @@
         <rect x="380" y="430" width="100" height="40" fill="#e4402f"/>
         <rect x="440" y="190" width="40" height="290" fill="#000" opacity=".18"/>
       </g>
-      <rect x="396" y="192" width="68" height="10" rx="2" fill="#2a2f36"/>
-      <rect x="406" y="150" width="48" height="42" rx="4" fill="#fff1c7"/>
-      <path d="M418 150v42M430 150v42M442 150v42" stroke="#d9c58f" stroke-width="2"/>
-      <path d="M400 150h60l-30-26z" fill="#e4402f"/><path d="M430 124v-10" stroke="#2a2f36" stroke-width="3"/>
+      <rect x="396" y="192" width="68" height="10" rx="2" fill="#0b1726"/>
+      <rect x="406" y="150" width="48" height="42" rx="4" fill="#f6f1e7"/>
+      <path d="M418 150v42M430 150v42M442 150v42" stroke="#e7e0d2" stroke-width="2"/>
+      <path d="M400 150h60l-30-26z" fill="#e4402f"/><path d="M430 124v-10" stroke="#0b1726" stroke-width="3"/>
       <rect x="420" y="300" width="14" height="22" rx="7" fill="#1d2b38"/>
       </g>
     </svg>
@@ -111,6 +117,7 @@
 
 <section id="try" class="band try">
   <div class="sec-head">
+    <p class="eyebrow"><span>01</span>Try it</p>
     <h2>Watch an assistant use it</h2>
     <p>This runs the real Pharless agent in your browser against a simulated Atlantic chain that follows the sponsor's published rules. No wallet, no keys.</p>
   </div>
@@ -137,22 +144,24 @@
 
 <section id="rules" class="band rules">
   <div class="sec-head">
+    <p class="eyebrow"><span>02</span>Rules</p>
     <h2>Every send passes seven checks before it is signed</h2>
     <p>On Atlantic a declined sponsored transaction is still recorded, and the sender pays. An approved call that fails still spends the sponsor's quota. So Pharless checks first and stops with a reason the assistant can repeat.</p>
   </div>
   <ol class="steps">
-    <li><b>Allowed contract, no value</b><span>Only contracts the user listed. Never sends PHRS.</span></li>
-    <li><b>Account is activated</b><span>Pharos only accepts senders that exist on-chain.</span></li>
-    <li><b>Dry run succeeds</b><span>A call that would fail is stopped, so no quota burns.</span></li>
-    <li><b>Under the sponsor's gas cap</b><span>Checked against the sponsor's own limit.</span></li>
-    <li><b>Inside the session limit</b><span>A spending cap only the user can change.</span></li>
-    <li><b>The sponsor says yes</b><span>Its read-only check must approve these exact fields.</span></li>
-    <li><b>No self-paying</b><span>Unless the user switched it on.</span></li>
+    <li><i class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></i><b>Allowed contract, no value</b><span>Only contracts the user listed. Never sends PHRS.</span></li>
+    <li><i class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-3.9 3.1-7 7-7s7 3.1 7 7"/><path d="M16 11l2 2 4-4"/></svg></i><b>Account is activated</b><span>Pharos only accepts senders that exist on-chain.</span></li>
+    <li><i class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2h12.4a1.5 1.5 0 0 0 1.3-2L14 9V3"/><path d="M7 15h10"/></svg></i><b>Dry run succeeds</b><span>A call that would fail is stopped, so no quota burns.</span></li>
+    <li><i class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 18a8 8 0 1 1 16 0"/><path d="M12 18l4-6"/><circle cx="12" cy="18" r="1.2"/></svg></i><b>Under the sponsor's gas cap</b><span>Checked against the sponsor's own limit.</span></li>
+    <li><i class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M15.5 14.5h2.5"/></svg></i><b>Inside the session limit</b><span>A spending cap only the user can change.</span></li>
+    <li><i class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.5"/></svg></i><b>The sponsor says yes</b><span>Its read-only check must approve these exact fields.</span></li>
+    <li><i class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg></i><b>No self-paying</b><span>Unless the user switched it on.</span></li>
   </ol>
 </section>
 
 <section id="proof" class="band proof">
   <div class="sec-head">
+    <p class="eyebrow"><span>03</span>Proof</p>
     <h2>Boundary proof on Atlantic</h2>
     <p>Each case is first checked by the rules, then sent with the rules bypassed to prove on-chain what they prevent. Every row links to its transaction.</p>
   </div>
@@ -178,6 +187,7 @@
 
 <section id="explain" class="band explain">
   <div class="sec-head">
+    <p class="eyebrow"><span>04</span>Who paid?</p>
     <h2>Who paid for this transaction?</h2>
     <p>Paste any Atlantic transaction hash. Pharless reads the live chain and tells you if the sponsor approved it, if the call worked, and who paid the fee.</p>
   </div>
@@ -195,6 +205,7 @@
 
 <section id="install" class="band install">
   <div class="sec-head">
+    <p class="eyebrow"><span>05</span>Install</p>
     <h2>Add it to your assistant</h2>
     <p>Node 20 or newer. Your keys stay in a local .env file and are never shown to the assistant.</p>
   </div>

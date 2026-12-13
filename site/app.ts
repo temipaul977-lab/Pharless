@@ -248,6 +248,27 @@ const navObserver = new ResizeObserver(() => {
 });
 navObserver.observe(nav);
 
+/* ---------- Dark and light mode: follows the device until the visitor picks one ---------- */
+
+const root = document.documentElement;
+const darkQuery = matchMedia("(prefers-color-scheme: dark)");
+function applyMode() {
+  const mode = root.dataset.theme ?? (darkQuery.matches ? "dark" : "light");
+  root.dataset.mode = mode;
+  $("themeBtn").setAttribute("aria-label", mode === "dark" ? "Switch to light mode" : "Switch to dark mode");
+}
+$("themeBtn").addEventListener("click", () => {
+  root.dataset.theme = root.dataset.mode === "dark" ? "light" : "dark";
+  try {
+    localStorage.setItem("pharless-theme", root.dataset.theme);
+  } catch {
+    /* private mode: the choice lasts for this visit */
+  }
+  applyMode();
+});
+darkQuery.addEventListener("change", applyMode);
+applyMode();
+
 /* ---------- Hero: the lighthouse beam follows the pointer ---------- */
 
 const art = $("heroArt");
