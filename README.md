@@ -26,6 +26,10 @@ Built for **Build Gasless on Pharos**, Track 3 (minimal gasless app or agent loo
 
 ## Judge in 60 seconds
 
+**Demo video (1:52):** [watch it on the website](https://temipaul977-lab.github.io/Pharless/#demo) or [open the MP4](site/demo.mp4). It shows the seven rules, Claude Desktop using Pharless live on Atlantic, the 7 of 7 boundary proof and the last-slot race.
+
+[![Pharless demo video](site/demo-poster.jpg)](https://temipaul977-lab.github.io/Pharless/#demo)
+
 **Website: https://temipaul977-lab.github.io/Pharless/** (try the agent in your browser, check who paid for any Atlantic transaction, see the live proof).
 
 No wallet, no keys, no account needed. Node 20 or newer.
@@ -131,7 +135,7 @@ The run writes `evidence/verify-<time>.json`, which anyone can re-check with `np
 | Keyless reproduce | Done, on a public reference set ([evidence/reference-observations.json](evidence/reference-observations.json)) |
 | Live boundary run with our A/B/C accounts | Done. 7 of 7 passed, re-derived with no keys ([SUBMISSION_PROOF.md](SUBMISSION_PROOF.md)) |
 | Live MCP session and bonus C race on Atlantic | Done. 6 transactions, 7 of 7 checks ([report](evidence/session-report-2026-12-12T17-52-12-362Z.json)) |
-| Demo video | Next |
+| Demo video | Done: [1:52 on the website](https://temipaul977-lab.github.io/Pharless/#demo) ([MP4](site/demo.mp4)) |
 
 ## Layout
 
