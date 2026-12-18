@@ -251,3 +251,6 @@ td a{color:inherit;font-family:"JetBrains Mono",monospace;font-weight:400;font-s
 .steps li{border:1px solid var(--line)}
 .rules li:hover .ic{background:var(--red);color:var(--cream)}
 .cmds>div{border:1px solid var(--line)}
+
+/* ---- Demo video ---- */
+.demo-video{display:block;width:100%;aspect-ratio:16/9;margin-top:24px;border-radius:16px;background:#000;box-shadow:0 20px 60px rgba(0,0,0,.35)}
