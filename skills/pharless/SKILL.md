@@ -48,8 +48,8 @@ A refusal happens before signing, so nothing was spent. Each result has a `reaso
 ## Setup (for the user, not for you)
 
 ```
-npx -y github:temipaul977-lab/Pharless demo     # see it work offline, no keys
-npx -y github:temipaul977-lab/Pharless config   # print the MCP config to paste
+npx -y pharless demo     # see it work offline, no keys
+npx -y pharless config   # print the MCP config to paste
 ```
 
 Then copy `.env.example` to `.env`, fill in testnet keys, and set `GASLESS_ENV_FILE` in the MCP config to its full path.
