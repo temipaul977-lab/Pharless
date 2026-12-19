@@ -2,7 +2,9 @@
 
 # Pharless
 
-**Gasless Pharos transactions for AI agents, with the safety rules in code instead of in the prompt.**
+[![CI](https://github.com/temipaul977-lab/Pharless/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/temipaul977-lab/Pharless/actions/workflows/ci.yml)
+
+**An MCP server that lets AI agents send gasless Pharos transactions, with seven safety rules in code instead of in the prompt.**
 
 *Pharos was the lighthouse of Alexandria, the light that kept ships off the rocks. Pharless does that for AI agents on Pharos: it lets them move without paying gas, and steers them clear of costly mistakes like failed calls, wrong contracts and wasted sponsor budget.*
 
@@ -20,7 +22,9 @@ Pharos's [sponsored-transaction proposal](https://github.com/PharosNetwork/pharo
 | The sponsor's own read-only check must approve: on Atlantic a declined `0x53` is still included and the sender pays | `QUOTA_TOO_LOW`, `SPONSOR_WOULD_DECLINE` |
 | No self-paying unless the user switched it on | `SELF_PAY_DISABLED` |
 
-Each refusal comes back with a plain-English reason and a next step the agent can repeat to the user. Transactions are also sized to waste as little quota as possible (base fee, measured gas), which on the challenge sponsor buys **about 9× more actions** from the same budget than estimate + 20% at `eth_gasPrice` ([why](docs/FEE_ATTRIBUTION.md#thrifty-sizing)).
+Each refusal comes back with a plain-English reason and a next step the agent can repeat to the user. You can watch the same agent code hit these rules [in your browser](https://temipaul977-lab.github.io/Pharless/#try), with no wallet or keys.
+
+Transactions are also sized to waste as little quota as possible (base fee, measured gas). On the challenge sponsor that buys about 9× more actions from the same budget than estimate + 20% at `eth_gasPrice` ([why](docs/FEE_ATTRIBUTION.md#thrifty-sizing), and see [Limits](#limits)).
 
 Built for **Build Gasless on Pharos**, Track 3 (minimal gasless app or agent loop). Atlantic testnet, chain ID `688689`.
 
@@ -56,7 +60,7 @@ The demo runs the real agent code against `src/simulator.ts`, an in-memory Atlan
 
 | What the challenge asks | Where to check it |
 | --- | --- |
-| Practical engineering value | An MCP server any agent can plug into ([tools](#the-tools-the-agent-gets)), seven rules enforced in code ([table](#pharless)), ~9× more actions per budget from thrifty sizing ([why](docs/FEE_ATTRIBUTION.md#thrifty-sizing)), and an [agent skill file](skills/pharless/SKILL.md) |
+| Practical engineering value | An MCP server any agent can plug into ([tools](#the-tools-the-agent-gets)), seven rules enforced in code ([table](#pharless)), the same agent [running in your browser](https://temipaul977-lab.github.io/Pharless/#try), an [agent skill file](skills/pharless/SKILL.md), and ~9× more actions per budget from thrifty sizing ([why](docs/FEE_ATTRIBUTION.md#thrifty-sizing)) |
 | Boundary-verification script | [`scripts/verify.ts`](scripts/verify.ts): cases A1–A3 (identity and call isolation), B1–B3 (fee attribution and quota), B control. [Table below](#boundary-verification) |
 | Confirmed receipts for at least 2 boundary cases | **7 of 7 passed on Atlantic**: [SUBMISSION_PROOF.md](SUBMISSION_PROOF.md), from [`evidence/verify-2026-12-12T16-41-24-211Z.json`](evidence/verify-2026-12-12T16-41-24-211Z.json) |
 | Live agent session, measured | [`scripts/session.ts`](scripts/session.ts) drives the real MCP server over MCP: 5 actions from B all sponsored, B paid 0, `run(0)` refused before signing. **0.000038525 PHRS per action, so B's budget buys 252 more actions, against 28 with estimate + 20% at `eth_gasPrice`** ([report](evidence/session-report-2026-12-12T17-52-12-362Z.json)) |
@@ -136,6 +140,17 @@ The run writes `evidence/verify-<time>.json`, which anyone can re-check with `np
 | Live boundary run with our A/B/C accounts | Done. 7 of 7 passed, re-derived with no keys ([SUBMISSION_PROOF.md](SUBMISSION_PROOF.md)) |
 | Live MCP session and bonus C race on Atlantic | Done. 6 transactions, 7 of 7 checks ([report](evidence/session-report-2026-12-12T17-52-12-362Z.json)) |
 | Demo video | Done: [1:52 on the website](https://temipaul977-lab.github.io/Pharless/#demo) ([MP4](site/demo.mp4)) |
+
+## Limits
+
+What Pharless does not do yet, so nobody is surprised:
+
+- **Testnet only.** Built and tested on Pharos Atlantic (chain `688689`) against the challenge's `ChallengeSponsor` and `ReferenceApp`. Other sponsor contracts should work if they expose the same `willPay` check, but we have not tried one.
+- **The session limit and send queue live in one server process.** Restarting the MCP server resets the session total, and two separate server processes for the same account do not see each other's spending. If both race for the sponsor's last slot, the loser can be declined on-chain and its sender pays the fee. Run one server per account.
+- **The ~9× figure depends on Atlantic today.** It comes from a 1 gwei base fee, `eth_gasPrice` returning 10 gwei, and blocks that accept a zero tip. If the network gets busy, transactions signed at the base fee with no tip may wait longer, and the saving shrinks.
+- **Keys sit in a plain `.env` file.** There is no hardware wallet, keystore or remote signer support. Use fresh test accounts only.
+- **The allow list is by contract address only.** It does not limit which functions or arguments the agent may call on an allowed contract; the dry run and the sponsor's check are what catch bad calls.
+- **The offline demo and browser agent use a simulator.** `src/simulator.ts` follows the documented sponsor rules and the gas we measured, but it is a model of Atlantic, not the chain. The live evidence is in [SUBMISSION_PROOF.md](SUBMISSION_PROOF.md).
 
 ## Layout
 
