@@ -248,6 +248,105 @@ const navObserver = new ResizeObserver(() => {
 });
 navObserver.observe(nav);
 
+/* ---------- Pages: each menu item opens its own page ----------
+   The site stays one document, so it stays one static file on GitHub Pages. A page is the set of
+   sections with the same data-page. Links stay plain #ids (#demo, #try…), so every old link,
+   including the ones in the README, still works: it opens the page that holds that section. */
+
+const PAGES: [page: string, id: string, title: string][] = [
+  ["home", "top", "Home"],
+  ["demo", "demo", "Demo"],
+  ["try", "try", "Try it"],
+  ["rules", "rules", "Rules"],
+  ["proof", "proof", "Proof"],
+  ["explain", "explain", "Who paid?"],
+  ["install", "install", "Install"],
+];
+const parts = [...document.querySelectorAll<HTMLElement>("main [data-page]")];
+const pagerBand = document.querySelector<HTMLElement>("[data-pager]")!;
+const baseTitle = document.title;
+let page: string | null = null;
+
+function pageOf(id: string): string | null {
+  if (!id || id === "top") return "home";
+  const sec = document.getElementById(id)?.closest<HTMLElement>("[data-page]");
+  return sec?.dataset.page ?? null;
+}
+
+function showPage(p: string) {
+  if (p === page) return;
+  page = p;
+  for (const el of parts) el.hidden = el.dataset.page !== p;
+  // A video left playing on a page you can no longer see would keep talking.
+  if (p !== "demo") document.querySelectorAll("video").forEach((v) => v.pause());
+  for (const a of document.querySelectorAll<HTMLAnchorElement>('#navLinks a[href^="#"]')) {
+    const on = pageOf(a.getAttribute("href")!.slice(1)) === p;
+    if (on) a.setAttribute("aria-current", "page");
+    else a.removeAttribute("aria-current");
+  }
+  const i = PAGES.findIndex((x) => x[0] === p);
+  document.title = p === "home" ? baseTitle : `${PAGES[i][2]} · Pharless`;
+  // At the bottom of each page: back to the one before, on to the next.
+  if (p === "home") {
+    pagerBand.hidden = true;
+  } else {
+    const prev = PAGES[i - 1];
+    const next = PAGES[i + 1] ?? PAGES[0];
+    $("pager").innerHTML =
+      `<a class="pg pg-prev" href="#${prev[1]}">← ${esc(prev[2])}</a>` +
+      `<a class="pg pg-next" href="#${next[1]}">${esc(next[2])} →</a>`;
+    pagerBand.hidden = false;
+  }
+}
+
+function goTo(id: string, push = true): boolean {
+  const p = pageOf(id);
+  if (!p) return false;
+  closeMenu();
+  showPage(p);
+  // Each page opens at its top, like a page of its own.
+  const html = document.documentElement;
+  html.style.scrollBehavior = "auto";
+  scrollTo({ top: 0, behavior: "auto" });
+  requestAnimationFrame(() => (html.style.scrollBehavior = ""));
+  const want = id === "top" ? location.pathname + location.search : `#${id}`;
+  if (push && (id === "top" ? location.hash !== "" : location.hash !== `#${id}`)) history.pushState(null, "", want);
+  return true;
+}
+
+document.addEventListener("click", (e) => {
+  const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[href^="#"]');
+  if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey) return;
+  if (goTo(decodeURIComponent(a.getAttribute("href")!.slice(1)) || "top")) e.preventDefault();
+});
+const fromHash = () => goTo(decodeURIComponent(location.hash.slice(1)) || "top", false);
+addEventListener("popstate", fromHash);
+addEventListener("hashchange", fromHash);
+if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+
+/* ---------- Phone menu: the same links, opened from the ☰ button ---------- */
+
+const menuBtn = $("menuBtn");
+function closeMenu() {
+  nav.classList.remove("menu-open");
+  menuBtn.setAttribute("aria-expanded", "false");
+}
+menuBtn.addEventListener("click", (e) => {
+  e.stopPropagation();
+  const open = !nav.classList.contains("menu-open");
+  nav.classList.toggle("menu-open", open);
+  menuBtn.setAttribute("aria-expanded", String(open));
+});
+document.addEventListener("click", (e) => {
+  if (!(e.target as HTMLElement).closest("#navLinks")) closeMenu();
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") closeMenu();
+});
+
+fromHash();
+delete document.documentElement.dataset.start; // the first paint's guess (see index.html) is no longer needed
+
 /* ---------- Dark and light mode: follows the device until the visitor picks one ---------- */
 
 const root = document.documentElement;

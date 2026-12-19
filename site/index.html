@@ -23,6 +23,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <script>try{const t=localStorage.getItem("pharless-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>/* Show only the page in the address bar from the first paint, before app.js loads. */(function(){var h=location.hash.slice(1);document.documentElement.dataset.start=["demo","try","rules","proof","explain","install"].indexOf(h)>=0?h:"home"})()</script>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -37,7 +38,9 @@
     <svg class="moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
     <svg class="sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
   </button>
-  <nav class="links">
+  <button type="button" class="menu-btn" id="menuBtn" aria-label="Open the page menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+  <nav class="links" id="navLinks" aria-label="Pages">
+    <a href="#top" class="nl-home">Home</a>
     <a href="#demo">Demo</a>
     <a href="#try">Try it</a>
     <a href="#rules">Rules</a>
@@ -50,7 +53,7 @@
 
 <main id="top">
 
-<section class="hero band">
+<section class="hero band" data-page="home">
   <div class="hero-copy">
     <h1 class="hero-title"><span class="big word" data-text="Pharless"><span class="phar">Phar</span><span class="less">less</span></span><span class="tagline">Let your AI act on Pharos without paying gas, and without draining the sponsor.</span></h1>
     <p class="ticker" aria-live="off"><span class="dot"></span><span id="tick">The sponsor pays the gas.</span></p>
@@ -110,14 +113,29 @@
   </figure>
 </section>
 
-<section class="figures band" aria-label="Key figures">
+<section class="figures band" data-page="home" aria-label="Key figures">
   <div class="fig"><b>7</b><span>safety rules in code that the assistant cannot switch off</span></div>
   <div class="fig"><b>5</b><span>MCP tools: accounts, status, plan, send, explain</span></div>
   <div class="fig"><b>0</b><span>PHRS paid by the user for a sponsored action</span></div>
   <div class="fig"><b>~9×</b><span>more actions from the same sponsor budget, because gas is sized to the base fee</span></div>
 </section>
 
-<section id="demo" class="band demo">
+<section id="pages" class="band pages-sec" data-page="home">
+  <div class="sec-head">
+    <p class="eyebrow"><span>→</span>Explore</p>
+    <h2>Pick where to go</h2>
+  </div>
+  <div class="page-cards">
+    <a class="page-card" href="#demo"><b>Demo</b><span>Pharless in two minutes: the rules, Claude Desktop live on Atlantic, and the proof.</span></a>
+    <a class="page-card hot" href="#try"><b>Try it</b><span>Watch an assistant use the real Pharless agent in your browser. No wallet, no keys.</span></a>
+    <a class="page-card" href="#rules"><b>Rules</b><span>The seven checks every send passes before it is signed.</span></a>
+    <a class="page-card" href="#proof"><b>Proof</b><span>The boundary proof on Atlantic, with a link to every transaction.</span></a>
+    <a class="page-card" href="#explain"><b>Who paid?</b><span>Paste any Atlantic transaction and see who paid the fee.</span></a>
+    <a class="page-card" href="#install"><b>Install</b><span>Add Pharless to Claude Desktop, Cursor or any MCP assistant.</span></a>
+  </div>
+</section>
+
+<section id="demo" data-page="demo" class="band demo">
   <div class="sec-head">
     <p class="eyebrow"><span>00</span>Demo</p>
     <h2>Pharless in two minutes</h2>
@@ -126,7 +144,7 @@
   <video class="demo-video" src="demo.mp4" poster="demo-poster.jpg" controls preload="metadata" playsinline></video>
 </section>
 
-<section id="try" class="band try">
+<section id="try" data-page="try" class="band try">
   <div class="sec-head">
     <p class="eyebrow"><span>01</span>Try it</p>
     <h2>Watch an assistant use it</h2>
@@ -153,7 +171,7 @@
   </div>
 </section>
 
-<section id="rules" class="band rules">
+<section id="rules" data-page="rules" class="band rules">
   <div class="sec-head">
     <p class="eyebrow"><span>02</span>Rules</p>
     <h2>Every send passes seven checks before it is signed</h2>
@@ -170,7 +188,7 @@
   </ol>
 </section>
 
-<section id="proof" class="band proof">
+<section id="proof" data-page="proof" class="band proof">
   <div class="sec-head">
     <p class="eyebrow"><span>03</span>Proof</p>
     <h2>Boundary proof on Atlantic</h2>
@@ -196,7 +214,7 @@
   </div>
 </section>
 
-<section id="explain" class="band explain">
+<section id="explain" data-page="explain" class="band explain">
   <div class="sec-head">
     <p class="eyebrow"><span>04</span>Who paid?</p>
     <h2>Who paid for this transaction?</h2>
@@ -214,7 +232,7 @@
   <div class="verdict" id="verdict" aria-live="polite"><p class="small">Press Explain to read the live chain.</p></div>
 </section>
 
-<section id="install" class="band install">
+<section id="install" data-page="install" class="band install">
   <div class="sec-head">
     <p class="eyebrow"><span>05</span>Install</p>
     <h2>Add it to your assistant</h2>
@@ -226,6 +244,8 @@
     <div><h3>Check everything from a clone</h3><pre><code>npm ci &amp;&amp; npm test &amp;&amp; npm run reproduce</code></pre></div>
   </div>
 </section>
+
+<div class="band pager-band" data-pager hidden><nav class="pager" id="pager" aria-label="More pages"></nav></div>
 
 </main>
 
