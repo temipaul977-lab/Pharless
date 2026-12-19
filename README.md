@@ -39,7 +39,7 @@ Built for **Build Gasless on Pharos**, Track 3 (minimal gasless app or agent loo
 No wallet, no keys, no account needed. Node 20 or newer.
 
 ```bash
-npx -y github:temipaul977-lab/Pharless demo   # the whole agent story, offline, in about 5 seconds
+npx -y pharless demo   # the whole agent story, offline, in about 5 seconds
 ```
 
 Or from a clone:
@@ -87,14 +87,14 @@ The same operations are available from the command line: `npm run cli -- help`.
 ## Use it from Claude Desktop, Cursor or any MCP client
 
 1. Make a folder for your settings, copy [`.env.example`](.env.example) into it as `.env`, and fill in testnet keys (see [docs/SETUP.md](docs/SETUP.md)).
-2. Run `npx -y github:temipaul977-lab/Pharless config` and paste what it prints into your client's MCP config (Claude Desktop: Settings → Developer → Edit Config). Put the full path to your `.env` in `GASLESS_ENV_FILE`:
+2. Run `npx -y pharless config` and paste what it prints into your client's MCP config (Claude Desktop: Settings → Developer → Edit Config). Put the full path to your `.env` in `GASLESS_ENV_FILE`:
 
 ```json
 {
   "mcpServers": {
     "pharless": {
       "command": "npx",
-      "args": ["-y", "github:temipaul977-lab/Pharless", "mcp"],
+      "args": ["-y", "pharless", "mcp"],
       "env": { "GASLESS_ENV_FILE": "/full/path/to/.env" }
     }
   }
