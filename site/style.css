@@ -255,3 +255,54 @@ td a{color:inherit;font-family:"JetBrains Mono",monospace;font-weight:400;font-s
 /* ---- Demo video ---- */
 .demo-video{display:block;width:100%;aspect-ratio:16/9;margin-top:24px;border-radius:16px;background:#000;box-shadow:0 20px 60px rgba(0,0,0,.35)}
 @media(max-width:400px){.links{gap:0}.links a{padding:8px 4px;font-size:13.5px}}
+
+/* ---- Pages: each menu item opens its own page (the sections of one page share a data-page) ---- */
+main [data-page][hidden],[data-pager][hidden]{display:none!important}
+/* First paint, before app.js runs: show only the page the address asks for. */
+:root[data-start=home] main [data-page]:not([data-page=home]),:root[data-start=demo] main [data-page]:not([data-page=demo]),
+:root[data-start=try] main [data-page]:not([data-page=try]),:root[data-start=rules] main [data-page]:not([data-page=rules]),
+:root[data-start=proof] main [data-page]:not([data-page=proof]),:root[data-start=explain] main [data-page]:not([data-page=explain]),
+:root[data-start=install] main [data-page]:not([data-page=install]){display:none}
+.links a[aria-current=page]{color:var(--ink);box-shadow:inset 0 -2px 0 var(--red);border-radius:8px 8px 0 0}
+.nl-home{display:none}
+/* The open page fills the screen, so the footer sits at the bottom even on a short page. */
+main>section[data-page]:not(.hero):not(.figures):not(.pages-sec){min-height:calc(100svh - var(--navh,64px) - 180px)}
+
+/* Home: one card per page */
+.pages-sec .sec-head{margin-bottom:20px}
+.page-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.page-card{display:flex;flex-direction:column;gap:6px;padding:20px;border-radius:14px;background:var(--card);border:1px solid var(--line);text-decoration:none;color:var(--ink);transition:transform .2s,border-color .2s,box-shadow .2s}
+.page-card:hover,.page-card:focus-visible{border-color:var(--red);transform:translateY(-3px);box-shadow:0 10px 26px color-mix(in srgb,var(--navy) 18%,transparent)}
+.page-card b{font-size:19px}
+.page-card b::after{content:" →";color:var(--red)}
+.page-card span{color:var(--muted);font-size:15px;line-height:1.45}
+.page-card.hot{border-color:var(--red);background:var(--soft-red)}
+@media(max-width:860px){.page-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.page-cards{grid-template-columns:minmax(0,1fr)}}
+
+/* Bottom of each page: back and next */
+.pager-band{padding-block:0 clamp(28px,4vw,48px)}
+.pager{display:flex;justify-content:space-between;gap:12px;padding-top:20px;border-top:1px solid var(--line)}
+.pg{display:inline-flex;align-items:center;min-height:46px;padding:10px 18px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-weight:700;text-decoration:none}
+.pg:hover,.pg:focus-visible{border-color:var(--red)}
+.pg-next{margin-left:auto}
+
+/* Menu button: the page links on screens too narrow for the top bar */
+.menu-btn{display:none;order:4;width:40px;height:40px;flex:none;flex-direction:column;justify-content:center;align-items:center;gap:4px;border-radius:10px;border:1px solid var(--line);background:transparent;cursor:pointer;padding:0}
+.menu-btn span{display:block;width:18px;height:2px;border-radius:2px;background:var(--ink)}
+.menu-btn:hover{border-color:var(--red)}
+@media(max-width:860px){
+  .nav{position:sticky;flex-wrap:nowrap;gap:10px}
+  .menu-btn{display:inline-flex}
+  .links{display:none}
+  .gh-top{display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border:1px solid var(--line);border-radius:8px;color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;order:1}
+  .theme{order:2}
+  .nav.menu-open .links{display:flex;flex-direction:column;flex-wrap:nowrap;gap:2px;position:absolute;top:100%;right:max(5vw,16px);width:auto;min-width:230px;margin:6px 0 0;padding:8px;overflow:visible;border-radius:14px;background:var(--bg);border:1px solid var(--line);box-shadow:0 20px 50px color-mix(in srgb,var(--navy) 35%,transparent);z-index:40}
+  .nav.menu-open .links a{padding:12px 14px;font-size:16px;border-radius:8px;color:var(--ink)}
+  .nav.menu-open .links a[aria-current=page]{box-shadow:inset 3px 0 0 var(--red);background:var(--card)}
+  .nav.menu-open .nl-home{display:block}
+  .nav.menu-open .links .gh{display:none}
+}
+@media(max-width:600px){.menu-btn{width:36px;height:36px;order:3}}
+@media(max-width:380px){.gh-top{padding:7px 9px;font-size:0;gap:0}.gh-top svg{width:18px;height:18px}}
+.pages-sec{min-height:0!important}
